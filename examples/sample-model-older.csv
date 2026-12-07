@@ -24,10 +24,10 @@ DAT01 HRIS Snapshot,,,,Employee,Not Applicable,Not Applicable,1500,,
 Position,List: Position,,None,-,Not Applicable,Not Applicable,500,00.00%,DAT01 HRIS Snapshot
 FTE,Number,,Sum,-,Not Applicable,Not Applicable,500,00.00%,DAT01 HRIS Snapshot
 Hire Date,Date,,None,-,Not Applicable,Not Applicable,500,00.00%,DAT01 HRIS Snapshot
-DAT02 Payroll Actuals,,,,Department,Month,Actual,360,,
-Payroll Cost,Number,,Sum,-,Month,Actual,360,00.00%,DAT02 Payroll Actuals
-DAT03 Contractor Invoices,,,,Department,Month,Actual,360,,
-Invoiced Amount,Number,,Sum,-,Month,Actual,360,00.00%,DAT03 Contractor Invoices
+DAT02 Payroll Actuals,,,,Department,Month,Not Applicable,360,,
+Payroll Cost,Number,,Sum,-,Month,Not Applicable,360,00.00%,DAT02 Payroll Actuals
+DAT03 Contractor Invoices,,,,Department,Month,Not Applicable,360,,
+Invoiced Amount,Number,,Sum,-,Month,Not Applicable,360,00.00%,DAT03 Contractor Invoices
 DAT04 Recruitment Pipeline,,,,Position,Not Applicable,Not Applicable,1200,,
 Offer Accepted?,Boolean,,None,-,Not Applicable,Not Applicable,600,00.00%,DAT04 Recruitment Pipeline
 Agreed Start Date,Date,,None,-,Not Applicable,Not Applicable,600,00.00%,DAT04 Recruitment Pipeline
@@ -115,12 +115,12 @@ Local People Cost,Number,CAL03 Department Cost.Blended Cost + CAL07 Recruitment 
 Total People Cost,Number,Local People Cost * FX Rate,Sum,-,Month,All,360,00.70%,CAL11 Reporting Currency
 Employee Cost,Number,CAL03 Department Cost.Blended Cost * FX Rate,Sum,-,Month,All,360,00.60%,CAL11 Reporting Currency
 Contractor Cost,Number,CAL08 Contractor Cost.Contractor Cost * FX Rate,Sum,-,Month,All,360,00.60%,CAL11 Reporting Currency
-CAL12 Headcount Bridge,,,,Department,Month,Not Applicable,1800,,
-Opening FTE,Number,PREVIOUS(Closing FTE),Sum,-,Month,Not Applicable,360,00.90%,CAL12 Headcount Bridge
-Hires,Number,CAL07 Recruitment Cost.Total Hires,Sum,-,Month,Not Applicable,360,00.40%,CAL12 Headcount Bridge
-Leavers,Number,CAL06 Leavers and Backfill.Leavers,Sum,-,Month,Not Applicable,360,00.40%,CAL12 Headcount Bridge
-Closing FTE,Number,Opening FTE + Hires - Leavers,Sum,-,Month,Not Applicable,360,00.60%,CAL12 Headcount Bridge
-Check vs Positions,Number,Closing FTE - CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,Not Applicable,360,02.80%,CAL12 Headcount Bridge
+CAL12 Headcount Bridge,,,,Department,Month,All,1800,,
+Opening FTE,Number,PREVIOUS(Closing FTE),Sum,-,Month,All,360,00.90%,CAL12 Headcount Bridge
+Hires,Number,CAL07 Recruitment Cost.Total Hires,Sum,-,Month,All,360,00.40%,CAL12 Headcount Bridge
+Leavers,Number,CAL06 Leavers and Backfill.Leavers,Sum,-,Month,All,360,00.40%,CAL12 Headcount Bridge
+Closing FTE,Number,Opening FTE + Hires - Leavers,Sum,-,Month,All,360,00.60%,CAL12 Headcount Bridge
+Check vs Positions,Number,Closing FTE - CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,360,02.80%,CAL12 Headcount Bridge
 --- REPORTING ---,,,,,,,,,
 REP01 Workforce Dashboard,,,,Department,Month,All,3240,,
 Net FTE,Number,CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,360,02.90%,REP01 Workforce Dashboard
@@ -136,11 +136,11 @@ REP02 Cost per Head,,,,Department,Month,All,1080,,
 Cost per FTE,Number,IF 'REP01 Workforce Dashboard'.Net FTE = 0 THEN 0 ELSE 'REP01 Workforce Dashboard'.Total People Cost / 'REP01 Workforce Dashboard'.Net FTE,Formula,-,Month,All,360,01.20%,REP02 Cost per Head
 Headcount Cost,Number,CAL02 Position Cost.Total Cost[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,360,04.80%,REP02 Cost per Head
 Recruitment Cost per Hire,Number,IF CAL07 Recruitment Cost.Total Hires = 0 THEN 0 ELSE CAL07 Recruitment Cost.Total Recruitment Cost / CAL07 Recruitment Cost.Total Hires,Formula,-,Month,All,360,00.70%,REP02 Cost per Head
-REP03 Headcount Movement,,,,Department,Month,Not Applicable,1440,,
-Opening FTE,Number,CAL12 Headcount Bridge.Opening FTE,Sum,-,Month,Not Applicable,360,00.30%,REP03 Headcount Movement
-Hires,Number,CAL12 Headcount Bridge.Hires,Sum,-,Month,Not Applicable,360,00.30%,REP03 Headcount Movement
-Leavers,Number,CAL12 Headcount Bridge.Leavers,Sum,-,Month,Not Applicable,360,00.30%,REP03 Headcount Movement
-Closing FTE,Number,CAL12 Headcount Bridge.Closing FTE,Sum,-,Month,Not Applicable,360,00.30%,REP03 Headcount Movement
+REP03 Headcount Movement,,,,Department,Month,All,1440,,
+Opening FTE,Number,CAL12 Headcount Bridge.Opening FTE,Sum,-,Month,All,360,00.30%,REP03 Headcount Movement
+Hires,Number,CAL12 Headcount Bridge.Hires,Sum,-,Month,All,360,00.30%,REP03 Headcount Movement
+Leavers,Number,CAL12 Headcount Bridge.Leavers,Sum,-,Month,All,360,00.30%,REP03 Headcount Movement
+Closing FTE,Number,CAL12 Headcount Bridge.Closing FTE,Sum,-,Month,All,360,00.30%,REP03 Headcount Movement
 REP04 Recruitment Tracker,,,,Position,Month,Not Applicable,43200,,
 Vacant FTE,Number,CAL04 Vacancies.Vacant FTE,Sum,-,Month,Not Applicable,14400,00.90%,REP04 Recruitment Tracker
 Expected Start,Date,CAL05 Hiring Timeline.Expected Start,None,-,Month,Not Applicable,14400,00.80%,REP04 Recruitment Tracker
