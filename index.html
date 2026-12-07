@@ -195,6 +195,22 @@ button.xp:hover{filter:brightness(.95)}
 body:not(.light) .hdrbtn{border-color:var(--line)}
 .modalx{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}
 .modalx .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;font-size:13.5px}
+.walkx .box{max-width:none;width:96vw;height:92vh;max-height:none;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.wx-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.wx-head .title{font-size:16px;font-weight:600;color:var(--strong)} .wx-head .sub{color:var(--muted);font-size:12.5px}
+.wx-body{flex:1;overflow:auto;padding:14px 16px}
+.wx-cols{display:flex;gap:14px;align-items:flex-start;min-height:100%}
+.wx-col{flex:0 0 380px;display:flex;flex-direction:column;gap:10px}
+.wx-col>h4{margin:0 0 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:-14px;background:var(--panel);padding:6px 0;z-index:1}
+.wx-list{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.wx-card{border:1px solid var(--line);border-left:3px solid #CED5DA;border-radius:4px;background:var(--panel);padding:10px 12px;transition:box-shadow .2s}
+.wx-card.r-from{border-left-color:#FF6100} .wx-card.r-to{border-left-color:#5858E9}
+.wx-card.hit{box-shadow:0 0 0 2px #FF6100}
+.wx-card pre.formula{white-space:pre-wrap;word-break:break-word;max-height:none;font-size:12.5px;line-height:1.55;margin:8px 0 0}
+.wx-rel{margin-top:8px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.wx-chip{border:1px solid var(--line);border-radius:3px;padding:1px 6px;cursor:pointer;color:var(--strong);background:var(--panel2);font-size:11.5px}
+.wx-chip:hover{border-color:#FF6100}
+.wx-branch{font-size:10.5px;color:#B33114;border:1px solid #FFB58A;border-radius:3px;padding:0 5px;margin-left:4px}
 .modalx textarea{width:100%;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--line);border-radius:8px;padding:8px}
 .tp-box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel2)}
 .tp-lbl{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:6px}
@@ -251,6 +267,7 @@ details.howto{margin-top:6px;font-size:12.5px} details.howto summary{cursor:poin
  #report table{border-collapse:collapse;width:100%;margin-bottom:12px}
  #report th,#report td{border:1px solid #ccc;padding:3px 6px;text-align:left;vertical-align:top}
  #report .rp-kv th{width:140px;background:#f2f4f7} #report .rp-t th{background:#e8ecf1}
+ #report .rp-img{width:100%;height:auto;border:1px solid #ddd;margin:4px 0 10px} #report .rp-step{break-inside:avoid;margin:0 0 8px} #report .rp-step pre{white-space:pre-wrap;word-break:break-word;font:10.5px/1.45 ui-monospace,Menlo,monospace;background:#f5f7f8;padding:6px 8px;margin:3px 0 0}
  #report td.f{font-family:ui-monospace,Menlo,monospace;font-size:10px;word-break:break-word}
  html,body{background:#fff!important}
 }
@@ -378,7 +395,7 @@ body.light .rank .bar i{background:#0A2F46}
 <header>
  <div class="logo">
   <svg class="mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="5" fill="#0A2F46"/><rect x="0.5" y="0.5" width="29" height="29" rx="4.5" fill="none" stroke="#3B596B"/><path d="M6 23 L15 15 L24 7" stroke="#FF6100" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M6 23 L24 23 M6 23 L6 7" stroke="#6C8290" stroke-width="1.2" stroke-dasharray="1.5 2.5" fill="none"/><circle cx="6" cy="23" r="2.6" fill="#F2F2EE"/><circle cx="15" cy="15" r="2.3" fill="#F2F2EE"/><circle cx="24" cy="7" r="3.4" fill="#FF6100"/><circle cx="24" cy="7" r="1.3" fill="#0A2F46"/></svg>
-  <span class="brand"><b>Line of Sight</b><small>See every line, end to end.</small></span><span id="appVersion" class="ver">v2.2.1</span>
+  <span class="brand"><b>Line of Sight</b><small>See every line, end to end.</small></span><span id="appVersion" class="ver">v2.3.0</span>
  </div>
  <span class="pill" title="All parsing happens in this browser tab. The page's security policy blocks network requests."><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Runs in your browser · nothing is uploaded</span>
  <span class="spacer"></span>
@@ -453,6 +470,7 @@ body.light .rank .bar i{background:#0A2F46}
 <div id="modal"><div class="box"><div style="display:flex;align-items:center;gap:10px"><b>Export image</b><span class="spacer"></span><button id="modalClose">Close</button></div><p class="note">Right-click or long-press the image to save it.</p><img id="pngImg" alt="Lineage graph export"></div></div>
 
 <div id="rulesModal" class="modalx"><div class="box" id="rulesBox"></div></div>
+<div id="walkModal" class="modalx walkx"><div class="box" id="walkBox"></div></div>
 <div id="aboutModal" class="modalx"><div class="box"><div style="display:flex;align-items:center;gap:10px"><b>About Line of Sight</b><span class="spacer"></span><button id="aboutClose">Close</button></div>
  <p><i>See every line, end to end.</i> A browser-only lineage map for Anaplan models. Load a Line Items export, drill from the model down to a line item, and trace every dependency between inputs and outcomes. Your file is read by this page only and is never uploaded.</p>
  <p><b>On the roadmap:</b> a Clean-up view that suggests line items that may be safe to delete. Models often keep line items for reasons an export can't show, so it needs more checks before release.</p>
@@ -1092,19 +1110,25 @@ const S={g:null,groupBy:'layer',nav:{level:'model'},focus:null,hl:'',hlFilter:nu
 const SAMPLE_ROWS=[
  ["", "Format", "Formula", "Summary", "Applies To", "Time Scale", "Versions", "Cell Count", "Calculation Effort", "Module Name"],
  ["--- SYSTEM ---", "", "", "", "", "", "", "", "", ""],
- ["SYS01 Time Settings", "", "", "", "-", "Month", "Not Applicable", "49", "", ""],
+ ["SYS01 Time Settings", "", "", "", "-", "Month", "Not Applicable", "73", "", ""],
  ["Forecast Start", "Date", "", "None", "-", "Not Applicable", "Not Applicable", "1", "00.00%", "SYS01 Time Settings"],
  ["Is Actual", "Boolean", "START() < Forecast Start", "None", "-", "Month", "Not Applicable", "24", "00.01%", "SYS01 Time Settings"],
  ["Is Forecast", "Boolean", "NOT Is Actual", "None", "-", "Month", "Not Applicable", "24", "00.01%", "SYS01 Time Settings"],
+ ["Working Days", "Number", "", "Sum", "-", "Month", "Not Applicable", "24", "00.00%", "SYS01 Time Settings"],
  ["SYS02 Position Attributes", "", "", "", "Position", "Not Applicable", "Not Applicable", "3600", "", ""],
  ["Department", "List: Department", "", "None", "-", "Not Applicable", "Not Applicable", "600", "00.00%", "SYS02 Position Attributes"],
  ["Grade", "List: Grade", "", "None", "-", "Not Applicable", "Not Applicable", "600", "00.00%", "SYS02 Position Attributes"],
  ["Location", "List: Location", "", "None", "-", "Not Applicable", "Not Applicable", "600", "00.00%", "SYS02 Position Attributes"],
  ["Planned Start", "Date", "", "None", "-", "Not Applicable", "Not Applicable", "600", "00.00%", "SYS02 Position Attributes"],
  ["Planned End", "Date", "", "None", "-", "Not Applicable", "Not Applicable", "600", "00.00%", "SYS02 Position Attributes"],
+ ["Shift Based?", "Boolean", "", "None", "-", "Not Applicable", "Not Applicable", "600", "00.00%", "SYS02 Position Attributes"],
  ["SYS03 Grade Attributes", "", "", "", "Grade", "Not Applicable", "Not Applicable", "24", "", ""],
  ["Salary Midpoint", "Number", "", "None", "-", "Not Applicable", "Not Applicable", "12", "00.00%", "SYS03 Grade Attributes"],
  ["Bonus Target %", "Number (%)", "", "None", "-", "Not Applicable", "Not Applicable", "12", "00.00%", "SYS03 Grade Attributes"],
+ ["SYS04 Department Attributes", "", "", "", "Department", "Not Applicable", "Not Applicable", "45", "", ""],
+ ["Primary Location", "List: Location", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "SYS04 Department Attributes"],
+ ["Function", "List: Function", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "SYS04 Department Attributes"],
+ ["Budget Owner", "Text", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "SYS04 Department Attributes"],
  ["--- DATA & INPUTS ---", "", "", "", "", "", "", "", "", ""],
  ["DAT01 HRIS Snapshot", "", "", "", "Employee", "Not Applicable", "Not Applicable", "1500", "", ""],
  ["Position", "List: Position", "", "None", "-", "Not Applicable", "Not Applicable", "500", "00.00%", "DAT01 HRIS Snapshot"],
@@ -1112,6 +1136,11 @@ const SAMPLE_ROWS=[
  ["Hire Date", "Date", "", "None", "-", "Not Applicable", "Not Applicable", "500", "00.00%", "DAT01 HRIS Snapshot"],
  ["DAT02 Payroll Actuals", "", "", "", "Department", "Month", "Actual", "360", "", ""],
  ["Payroll Cost", "Number", "", "Sum", "-", "Month", "Actual", "360", "00.00%", "DAT02 Payroll Actuals"],
+ ["DAT03 Contractor Invoices", "", "", "", "Department", "Month", "Actual", "360", "", ""],
+ ["Invoiced Amount", "Number", "", "Sum", "-", "Month", "Actual", "360", "00.00%", "DAT03 Contractor Invoices"],
+ ["DAT04 Recruitment Pipeline", "", "", "", "Position", "Not Applicable", "Not Applicable", "1200", "", ""],
+ ["Offer Accepted?", "Boolean", "", "None", "-", "Not Applicable", "Not Applicable", "600", "00.00%", "DAT04 Recruitment Pipeline"],
+ ["Agreed Start Date", "Date", "", "None", "-", "Not Applicable", "Not Applicable", "600", "00.00%", "DAT04 Recruitment Pipeline"],
  ["INP01 Pay Assumptions", "", "", "", "Location", "Not Applicable", "Not Applicable", "32", "", ""],
  ["Merit Increase %", "Number (%)", "", "None", "-", "Not Applicable", "Not Applicable", "8", "00.00%", "INP01 Pay Assumptions"],
  ["Employer Tax %", "Number (%)", "", "None", "-", "Not Applicable", "Not Applicable", "8", "00.00%", "INP01 Pay Assumptions"],
@@ -1119,46 +1148,120 @@ const SAMPLE_ROWS=[
  ["Benefits per FTE", "Number", "", "None", "-", "Not Applicable", "Not Applicable", "8", "00.00%", "INP01 Pay Assumptions"],
  ["INP02 Hiring Plan", "", "", "", "Position", "Month", "Not Applicable", "14400", "", ""],
  ["Requested FTE", "Number", "", "Sum", "-", "Month", "Not Applicable", "14400", "00.00%", "INP02 Hiring Plan"],
- ["INP03 Attrition Assumptions", "", "", "", "Department", "Not Applicable", "Not Applicable", "30", "", ""],
+ ["INP03 Attrition Assumptions", "", "", "", "Department", "Not Applicable", "Not Applicable", "45", "", ""],
  ["Monthly Attrition %", "Number (%)", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "INP03 Attrition Assumptions"],
  ["Months to Fill", "Number", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "INP03 Attrition Assumptions"],
+ ["Backfill %", "Number (%)", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "INP03 Attrition Assumptions"],
+ ["INP04 Contractor Plan", "", "", "", "Department", "Month", "All", "1080", "", ""],
+ ["Contractor FTE", "Number", "", "Sum", "-", "Month", "All", "360", "00.00%", "INP04 Contractor Plan"],
+ ["Day Rate", "Number", "", "None", "-", "Month", "All", "360", "00.00%", "INP04 Contractor Plan"],
+ ["INP05 Allowances", "", "", "", "Department", "Not Applicable", "Not Applicable", "30", "", ""],
+ ["Overtime %", "Number (%)", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "INP05 Allowances"],
+ ["Shift Allowance per FTE", "Number", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "INP05 Allowances"],
+ ["INP06 Recruitment Assumptions", "", "", "", "Department", "Not Applicable", "Not Applicable", "45", "", ""],
+ ["Agency Fee %", "Number (%)", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "INP06 Recruitment Assumptions"],
+ ["Advertising per Hire", "Number", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "INP06 Recruitment Assumptions"],
+ ["Average Starting Salary", "Number", "", "None", "-", "Not Applicable", "Not Applicable", "15", "00.00%", "INP06 Recruitment Assumptions"],
+ ["INP07 Training and FX", "", "", "", "Location", "Not Applicable", "Not Applicable", "16", "", ""],
+ ["Training per FTE", "Number", "", "None", "-", "Not Applicable", "Not Applicable", "8", "00.00%", "INP07 Training and FX"],
+ ["FX to Reporting", "Number", "", "None", "-", "Not Applicable", "Not Applicable", "8", "00.00%", "INP07 Training and FX"],
  ["--- CALCULATIONS ---", "", "", "", "", "", "", "", "", ""],
  ["CAL01 Position FTE", "", "", "", "Position", "Month", "Not Applicable", "72000", "", ""],
  ["Active?", "Boolean", "START() >= 'SYS02 Position Attributes'.Planned Start AND START() < 'SYS02 Position Attributes'.Planned End", "Any", "-", "Month", "Not Applicable", "14400", "01.40%", "CAL01 Position FTE"],
  ["Filled FTE", "Number", "DAT01 HRIS Snapshot.FTE[SUM: DAT01 HRIS Snapshot.Position]", "Sum", "-", "Month", "Not Applicable", "14400", "03.20%", "CAL01 Position FTE"],
  ["Planned FTE", "Number", "IF Active? THEN MAX(Filled FTE, INP02 Hiring Plan.Requested FTE) ELSE 0", "Sum", "-", "Month", "Not Applicable", "14400", "02.60%", "CAL01 Position FTE"],
  ["Leavers FTE", "Number", "Filled FTE * INP03 Attrition Assumptions.Monthly Attrition %[LOOKUP: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "Not Applicable", "14400", "02.10%", "CAL01 Position FTE"],
- ["Net FTE", "Number", "Planned FTE - Leavers FTE", "Sum", "-", "Month", "Not Applicable", "14400", "01.30%", "CAL01 Position FTE"],
+ ["Net FTE", "Number", "Planned FTE - Leavers FTE + CAL05 Hiring Timeline.Starters FTE", "Sum", "-", "Month", "Not Applicable", "14400", "01.30%", "CAL01 Position FTE"],
+ ["CAL04 Vacancies", "", "", "", "Position", "Month", "Not Applicable", "28800", "", ""],
+ ["Open Role?", "Boolean", "CAL01 Position FTE.Planned FTE > CAL01 Position FTE.Filled FTE", "Any", "-", "Month", "Not Applicable", "14400", "01.80%", "CAL04 Vacancies"],
+ ["Vacant FTE", "Number", "IF Open Role? THEN CAL01 Position FTE.Planned FTE - CAL01 Position FTE.Filled FTE ELSE 0", "Sum", "-", "Month", "Not Applicable", "14400", "02.20%", "CAL04 Vacancies"],
+ ["CAL05 Hiring Timeline", "", "", "", "Position", "Month", "Not Applicable", "57600", "", ""],
+ ["Expected Start", "Date", "IF DAT04 Recruitment Pipeline.Offer Accepted? THEN DAT04 Recruitment Pipeline.Agreed Start Date ELSE ADDMONTHS('SYS02 Position Attributes'.Planned Start, INP03 Attrition Assumptions.Months to Fill[LOOKUP: 'SYS02 Position Attributes'.Department])", "None", "-", "Month", "Not Applicable", "14400", "03.90%", "CAL05 Hiring Timeline"],
+ ["Starts This Month?", "Boolean", "START() <= Expected Start AND END() >= Expected Start", "Any", "-", "Month", "Not Applicable", "14400", "01.70%", "CAL05 Hiring Timeline"],
+ ["Starters FTE", "Number", "IF Starts This Month? THEN CAL04 Vacancies.Vacant FTE ELSE 0", "Sum", "-", "Month", "Not Applicable", "14400", "01.90%", "CAL05 Hiring Timeline"],
+ ["Months Open", "Number", "IF CAL04 Vacancies.Open Role? THEN PREVIOUS(Months Open) + 1 ELSE 0", "Sum", "-", "Month", "Not Applicable", "14400", "02.40%", "CAL05 Hiring Timeline"],
  ["CAL02 Position Cost", "", "", "", "Position", "Month", "All", "144000", "", ""],
  ["Annual Base", "Number", "SYS03 Grade Attributes.Salary Midpoint[LOOKUP: 'SYS02 Position Attributes'.Grade]", "Sum", "-", "Month", "All", "24000", "02.80%", "CAL02 Position Cost"],
  ["Merit Uplift", "Number", "IF 'SYS01 Time Settings'.Is Forecast THEN Annual Base * INP01 Pay Assumptions.Merit Increase %[LOOKUP: 'SYS02 Position Attributes'.Location] ELSE 0", "Sum", "-", "Month", "All", "24000", "03.50%", "CAL02 Position Cost"],
  ["Monthly Salary", "Number", "(Annual Base + Merit Uplift) / 12 * CAL01 Position FTE.Net FTE", "Sum", "-", "Month", "All", "24000", "04.10%", "CAL02 Position Cost"],
  ["Bonus", "Number", "Monthly Salary * SYS03 Grade Attributes.Bonus Target %[LOOKUP: 'SYS02 Position Attributes'.Grade]", "Sum", "-", "Month", "All", "24000", "03.30%", "CAL02 Position Cost"],
- ["Employer Costs", "Number", "(Monthly Salary + Bonus) * (INP01 Pay Assumptions.Employer Tax %[LOOKUP: 'SYS02 Position Attributes'.Location] + INP01 Pay Assumptions.Pension Rate %[LOOKUP: 'SYS02 Position Attributes'.Location]) + CAL01 Position FTE.Net FTE * INP01 Pay Assumptions.Benefits per FTE[LOOKUP: 'SYS02 Position Attributes'.Location]", "Sum", "-", "Month", "All", "24000", "06.90%", "CAL02 Position Cost"],
- ["Total Cost", "Number", "Monthly Salary + Bonus + Employer Costs", "Sum", "-", "Month", "All", "24000", "02.40%", "CAL02 Position Cost"],
- ["CAL03 Department Cost", "", "", "", "Department", "Month", "All", "2160", "", ""],
+ ["Employer Costs", "Number", "(Monthly Salary + Bonus + CAL09 Allowances.Total Allowances) * (INP01 Pay Assumptions.Employer Tax %[LOOKUP: 'SYS02 Position Attributes'.Location] + INP01 Pay Assumptions.Pension Rate %[LOOKUP: 'SYS02 Position Attributes'.Location]) + CAL01 Position FTE.Net FTE * INP01 Pay Assumptions.Benefits per FTE[LOOKUP: 'SYS02 Position Attributes'.Location]", "Sum", "-", "Month", "All", "24000", "06.90%", "CAL02 Position Cost"],
+ ["Total Cost", "Number", "Monthly Salary + Bonus + CAL09 Allowances.Total Allowances + Employer Costs", "Sum", "-", "Month", "All", "24000", "02.40%", "CAL02 Position Cost"],
+ ["CAL09 Allowances", "", "", "", "Position", "Month", "All", "72000", "", ""],
+ ["Overtime", "Number", "CAL02 Position Cost.Monthly Salary * INP05 Allowances.Overtime %[LOOKUP: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "All", "24000", "02.70%", "CAL09 Allowances"],
+ ["Shift Allowance", "Number", "IF 'SYS02 Position Attributes'.Shift Based? THEN CAL01 Position FTE.Net FTE * INP05 Allowances.Shift Allowance per FTE[LOOKUP: 'SYS02 Position Attributes'.Department] ELSE 0", "Sum", "-", "Month", "All", "24000", "02.50%", "CAL09 Allowances"],
+ ["Total Allowances", "Number", "Overtime + Shift Allowance", "Sum", "-", "Month", "All", "24000", "01.10%", "CAL09 Allowances"],
+ ["CAL06 Leavers and Backfill", "", "", "", "Department", "Month", "All", "1440", "", ""],
+ ["Leavers", "Number", "CAL01 Position FTE.Leavers FTE[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "All", "360", "02.30%", "CAL06 Leavers and Backfill"],
+ ["Backfill Hires", "Number", "Leavers * INP03 Attrition Assumptions.Backfill %", "Sum", "-", "Month", "All", "360", "00.60%", "CAL06 Leavers and Backfill"],
+ ["Cumulative Leavers", "Number", "PREVIOUS(Cumulative Leavers) + Leavers", "Sum", "-", "Month", "All", "360", "00.70%", "CAL06 Leavers and Backfill"],
+ ["Net Reduction", "Number", "Leavers - Backfill Hires", "Sum", "-", "Month", "All", "360", "00.50%", "CAL06 Leavers and Backfill"],
+ ["CAL07 Recruitment Cost", "", "", "", "Department", "Month", "All", "1800", "", ""],
+ ["New Hires", "Number", "CAL05 Hiring Timeline.Starters FTE[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "All", "360", "02.60%", "CAL07 Recruitment Cost"],
+ ["Total Hires", "Number", "New Hires + CAL06 Leavers and Backfill.Backfill Hires", "Sum", "-", "Month", "All", "360", "00.60%", "CAL07 Recruitment Cost"],
+ ["Agency Fees", "Number", "Total Hires * INP06 Recruitment Assumptions.Average Starting Salary * INP06 Recruitment Assumptions.Agency Fee %", "Sum", "-", "Month", "All", "360", "00.80%", "CAL07 Recruitment Cost"],
+ ["Advertising", "Number", "Total Hires * INP06 Recruitment Assumptions.Advertising per Hire", "Sum", "-", "Month", "All", "360", "00.50%", "CAL07 Recruitment Cost"],
+ ["Total Recruitment Cost", "Number", "Agency Fees + Advertising", "Sum", "-", "Month", "All", "360", "00.40%", "CAL07 Recruitment Cost"],
+ ["CAL08 Contractor Cost", "", "", "", "Department", "Month", "All", "1440", "", ""],
+ ["Planned Contractor Cost", "Number", "INP04 Contractor Plan.Contractor FTE * INP04 Contractor Plan.Day Rate * 'SYS01 Time Settings'.Working Days", "Sum", "-", "Month", "All", "360", "00.90%", "CAL08 Contractor Cost"],
+ ["Actual Contractor Cost", "Number", "DAT03 Contractor Invoices.Invoiced Amount", "Sum", "-", "Month", "All", "360", "00.40%", "CAL08 Contractor Cost"],
+ ["Contractor Cost", "Number", "IF 'SYS01 Time Settings'.Is Actual THEN Actual Contractor Cost ELSE Planned Contractor Cost", "Sum", "-", "Month", "All", "360", "00.70%", "CAL08 Contractor Cost"],
+ ["Contractor FTE", "Number", "INP04 Contractor Plan.Contractor FTE", "Sum", "-", "Month", "All", "360", "00.30%", "CAL08 Contractor Cost"],
+ ["CAL10 Training Cost", "", "", "", "Department", "Month", "All", "720", "", ""],
+ ["Department FTE", "Number", "CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "All", "360", "02.90%", "CAL10 Training Cost"],
+ ["Training Cost", "Number", "Department FTE * INP07 Training and FX.Training per FTE[LOOKUP: 'SYS04 Department Attributes'.Primary Location]", "Sum", "-", "Month", "All", "360", "00.80%", "CAL10 Training Cost"],
+ ["CAL03 Department Cost", "", "", "", "Department", "Month", "All", "2880", "", ""],
  ["Forecast Cost", "Number", "CAL02 Position Cost.Total Cost[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "All", "360", "05.20%", "CAL03 Department Cost"],
  ["Blended Cost", "Number", "IF 'SYS01 Time Settings'.Is Actual THEN DAT02 Payroll Actuals.Payroll Cost ELSE Forecast Cost", "Sum", "-", "Month", "All", "360", "01.70%", "CAL03 Department Cost"],
  ["Budget", "Number", "", "Sum", "-", "Month", "All", "360", "00.00%", "CAL03 Department Cost"],
- ["Variance", "Number", "Blended Cost - Budget", "Sum", "-", "Month", "All", "360", "00.80%", "CAL03 Department Cost"],
+ ["Variance", "Number", "CAL11 Reporting Currency.Total People Cost - Budget", "Sum", "-", "Month", "All", "360", "00.80%", "CAL03 Department Cost"],
  ["Variance %", "Number (%)", "IF Budget = 0 THEN 0 ELSE Variance / Budget", "Formula", "-", "Month", "All", "360", "00.90%", "CAL03 Department Cost"],
  ["Status", "Text", "IF Variance > 0 THEN \"Over plan\" ELSE \"Within plan\"", "Sum", "-", "Month", "All", "360", "00.40%", "CAL03 Department Cost"],
- ["Last Dashboard Cost", "Number", "'REP01 Workforce Dashboard'.Total Cost", "Sum", "-", "Month", "All", "360", "00.30%", "CAL03 Department Cost"],
+ ["Last Dashboard Cost", "Number", "'REP01 Workforce Dashboard'.Total People Cost", "Sum", "-", "Month", "All", "360", "00.30%", "CAL03 Department Cost"],
  ["Contractor Buffer", "Number", "Budget * 1.15", "Sum", "-", "Month", "All", "360", "00.20%", "CAL03 Department Cost"],
- ["CAL04 Vacancies", "", "", "", "Position", "Month", "Not Applicable", "28800", "", ""],
- ["Open Role?", "Boolean", "CAL01 Position FTE.Planned FTE > CAL01 Position FTE.Filled FTE", "Any", "-", "Month", "Not Applicable", "14400", "01.80%", "CAL04 Vacancies"],
- ["Vacant FTE", "Number", "IF Open Role? THEN CAL01 Position FTE.Planned FTE - CAL01 Position FTE.Filled FTE ELSE 0", "Sum", "-", "Month", "Not Applicable", "14400", "02.20%", "CAL04 Vacancies"],
+ ["CAL11 Reporting Currency", "", "", "", "Department", "Month", "All", "1800", "", ""],
+ ["FX Rate", "Number", "INP07 Training and FX.FX to Reporting[LOOKUP: 'SYS04 Department Attributes'.Primary Location]", "None", "-", "Month", "All", "360", "00.60%", "CAL11 Reporting Currency"],
+ ["Local People Cost", "Number", "CAL03 Department Cost.Blended Cost + CAL07 Recruitment Cost.Total Recruitment Cost + CAL08 Contractor Cost.Contractor Cost + CAL10 Training Cost.Training Cost", "Sum", "-", "Month", "All", "360", "01.40%", "CAL11 Reporting Currency"],
+ ["Total People Cost", "Number", "Local People Cost * FX Rate", "Sum", "-", "Month", "All", "360", "00.70%", "CAL11 Reporting Currency"],
+ ["Employee Cost", "Number", "CAL03 Department Cost.Blended Cost * FX Rate", "Sum", "-", "Month", "All", "360", "00.60%", "CAL11 Reporting Currency"],
+ ["Contractor Cost", "Number", "CAL08 Contractor Cost.Contractor Cost * FX Rate", "Sum", "-", "Month", "All", "360", "00.60%", "CAL11 Reporting Currency"],
+ ["CAL12 Headcount Bridge", "", "", "", "Department", "Month", "Not Applicable", "1800", "", ""],
+ ["Opening FTE", "Number", "PREVIOUS(Closing FTE)", "Sum", "-", "Month", "Not Applicable", "360", "00.90%", "CAL12 Headcount Bridge"],
+ ["Hires", "Number", "CAL07 Recruitment Cost.Total Hires", "Sum", "-", "Month", "Not Applicable", "360", "00.40%", "CAL12 Headcount Bridge"],
+ ["Leavers", "Number", "CAL06 Leavers and Backfill.Leavers", "Sum", "-", "Month", "Not Applicable", "360", "00.40%", "CAL12 Headcount Bridge"],
+ ["Closing FTE", "Number", "Opening FTE + Hires - Leavers", "Sum", "-", "Month", "Not Applicable", "360", "00.60%", "CAL12 Headcount Bridge"],
+ ["Check vs Positions", "Number", "Closing FTE - CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "Not Applicable", "360", "02.80%", "CAL12 Headcount Bridge"],
  ["--- REPORTING ---", "", "", "", "", "", "", "", "", ""],
- ["REP01 Workforce Dashboard", "", "", "", "Department", "Month", "All", "2160", "", ""],
- ["Net FTE", "Number", "CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "Not Applicable", "360", "02.90%", "REP01 Workforce Dashboard"],
- ["Total Cost", "Number", "CAL03 Department Cost.Blended Cost", "Sum", "-", "Month", "All", "360", "00.50%", "REP01 Workforce Dashboard"],
+ ["REP01 Workforce Dashboard", "", "", "", "Department", "Month", "All", "3240", "", ""],
+ ["Net FTE", "Number", "CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "All", "360", "02.90%", "REP01 Workforce Dashboard"],
+ ["Contractor FTE", "Number", "CAL08 Contractor Cost.Contractor FTE", "Sum", "-", "Month", "All", "360", "00.30%", "REP01 Workforce Dashboard"],
+ ["Total People Cost", "Number", "CAL11 Reporting Currency.Total People Cost", "Sum", "-", "Month", "All", "360", "00.50%", "REP01 Workforce Dashboard"],
  ["Budget", "Number", "CAL03 Department Cost.Budget", "Sum", "-", "Month", "All", "360", "00.40%", "REP01 Workforce Dashboard"],
  ["Variance", "Number", "CAL03 Department Cost.Variance", "Sum", "-", "Month", "All", "360", "00.40%", "REP01 Workforce Dashboard"],
  ["Variance %", "Number (%)", "CAL03 Department Cost.Variance %", "Formula", "-", "Month", "All", "360", "00.60%", "REP01 Workforce Dashboard"],
- ["Open Roles FTE", "Number", "CAL04 Vacancies.Vacant FTE[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "Not Applicable", "360", "02.30%", "REP01 Workforce Dashboard"],
- ["REP02 Cost per Head", "", "", "", "Department", "Month", "All", "720", "", ""],
- ["Cost per FTE", "Number", "IF 'REP01 Workforce Dashboard'.Net FTE = 0 THEN 0 ELSE 'REP01 Workforce Dashboard'.Total Cost / 'REP01 Workforce Dashboard'.Net FTE", "Formula", "-", "Month", "All", "360", "01.20%", "REP02 Cost per Head"],
- ["Position Cost", "Number", "CAL02 Position Cost.Total Cost[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "All", "360", "04.80%", "REP02 Cost per Head"]
+ ["Open Roles FTE", "Number", "CAL04 Vacancies.Vacant FTE[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "All", "360", "02.30%", "REP01 Workforce Dashboard"],
+ ["Hires", "Number", "CAL07 Recruitment Cost.Total Hires", "Sum", "-", "Month", "All", "360", "00.30%", "REP01 Workforce Dashboard"],
+ ["Leavers", "Number", "CAL06 Leavers and Backfill.Leavers", "Sum", "-", "Month", "All", "360", "00.30%", "REP01 Workforce Dashboard"],
+ ["REP02 Cost per Head", "", "", "", "Department", "Month", "All", "1080", "", ""],
+ ["Cost per FTE", "Number", "IF 'REP01 Workforce Dashboard'.Net FTE = 0 THEN 0 ELSE 'REP01 Workforce Dashboard'.Total People Cost / 'REP01 Workforce Dashboard'.Net FTE", "Formula", "-", "Month", "All", "360", "01.20%", "REP02 Cost per Head"],
+ ["Position Cost", "Number", "CAL02 Position Cost.Total Cost[SUM: 'SYS02 Position Attributes'.Department]", "Sum", "-", "Month", "All", "360", "04.80%", "REP02 Cost per Head"],
+ ["Recruitment Cost per Hire", "Number", "IF CAL07 Recruitment Cost.Total Hires = 0 THEN 0 ELSE CAL07 Recruitment Cost.Total Recruitment Cost / CAL07 Recruitment Cost.Total Hires", "Formula", "-", "Month", "All", "360", "00.70%", "REP02 Cost per Head"],
+ ["REP03 Headcount Movement", "", "", "", "Department", "Month", "Not Applicable", "1440", "", ""],
+ ["Opening FTE", "Number", "CAL12 Headcount Bridge.Opening FTE", "Sum", "-", "Month", "Not Applicable", "360", "00.30%", "REP03 Headcount Movement"],
+ ["Hires", "Number", "CAL12 Headcount Bridge.Hires", "Sum", "-", "Month", "Not Applicable", "360", "00.30%", "REP03 Headcount Movement"],
+ ["Leavers", "Number", "CAL12 Headcount Bridge.Leavers", "Sum", "-", "Month", "Not Applicable", "360", "00.30%", "REP03 Headcount Movement"],
+ ["Closing FTE", "Number", "CAL12 Headcount Bridge.Closing FTE", "Sum", "-", "Month", "Not Applicable", "360", "00.30%", "REP03 Headcount Movement"],
+ ["REP04 Recruitment Tracker", "", "", "", "Position", "Month", "Not Applicable", "43200", "", ""],
+ ["Vacant FTE", "Number", "CAL04 Vacancies.Vacant FTE", "Sum", "-", "Month", "Not Applicable", "14400", "00.90%", "REP04 Recruitment Tracker"],
+ ["Expected Start", "Date", "CAL05 Hiring Timeline.Expected Start", "None", "-", "Month", "Not Applicable", "14400", "00.80%", "REP04 Recruitment Tracker"],
+ ["Months Open", "Number", "CAL05 Hiring Timeline.Months Open", "Sum", "-", "Month", "Not Applicable", "14400", "00.80%", "REP04 Recruitment Tracker"],
+ ["REP05 Executive Summary", "", "", "", "-", "Month", "All", "144", "", ""],
+ ["Total FTE", "Number", "'REP01 Workforce Dashboard'.Net FTE", "Sum", "-", "Month", "All", "24", "00.30%", "REP05 Executive Summary"],
+ ["Total People Cost", "Number", "'REP01 Workforce Dashboard'.Total People Cost", "Sum", "-", "Month", "All", "24", "00.30%", "REP05 Executive Summary"],
+ ["Budget", "Number", "'REP01 Workforce Dashboard'.Budget", "Sum", "-", "Month", "All", "24", "00.20%", "REP05 Executive Summary"],
+ ["Variance", "Number", "Total People Cost - Budget", "Sum", "-", "Month", "All", "24", "00.20%", "REP05 Executive Summary"],
+ ["Cost per FTE", "Number", "IF Total FTE = 0 THEN 0 ELSE Total People Cost / Total FTE", "Formula", "-", "Month", "All", "24", "00.20%", "REP05 Executive Summary"],
+ ["Contractor Share %", "Number (%)", "IF Total People Cost = 0 THEN 0 ELSE CAL11 Reporting Currency.Contractor Cost / Total People Cost", "Formula", "-", "Month", "All", "24", "00.40%", "REP05 Executive Summary"]
 ];
 const SAMPLE_CSV=SAMPLE_ROWS.map(r=>r.map(c=>/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c).join(',')).join('\n');
 
@@ -2097,7 +2200,7 @@ function traceSummary(){
     r.mode==='between'&&r.depth.up!==Infinity&&r.upMore&&r.depth.up>0?'There is more upstream than shown.':'',r.depth.dn!==Infinity&&r.dnMore&&r.depth.dn>0?'There is more downstream than shown.':''].filter(Boolean);
   return `<div class="tr-res">${head}
    ${warn.map(w=>`<p class="note">${w}</p>`).join('')}
-   <div class="tr-actions">${r.connected||r.mode!=='between'?`<button id="trWalk" title="Read the formulas step by step">Formula walkthrough</button>`:''}<button id="trCsv">Copy CSV</button><button id="trDl">Download CSV</button><button id="trPrint">Print / PDF report</button></div>
+   <div class="tr-actions">${r.connected||r.mode!=='between'?`<button id="trWalk" title="Read the formulas step by step">Formula walkthrough</button>`:''}<button id="trSnap" title="The trace picture with numbered steps and their formulas, as one image">Snapshot image</button><button id="trCsv">Copy CSV</button><button id="trDl">Download CSV</button><button id="trPrint">Print / PDF report</button></div>
    ${r.connected||r.mode!=='between'?flagSummary():''}
    ${route.length?`<h3>Module route</h3><div class="tr-route">${route.map(k=>`<span class="chip link" data-go="m:${esc(k)}" style="border-left:3px solid ${modColor(mod(k))}">${esc(modLabel(mod(k)))}</span>`).join('<span class="muted">→</span>')}</div>`:''}
    ${r.connected&&sideAll.length?`<h3>Other inputs that drive the outcome (${fmt(sideAll.length)})</h3>${connGroups(sideAll,'u')}`:''}
@@ -2113,7 +2216,7 @@ function wireSummary(el){
   on('trCsv',async()=>{ const b=el.querySelector('#trCsv'); try{ await navigator.clipboard.writeText(traceCSV()); b.textContent='Copied'; }catch(e){ b.textContent="Couldn't copy"; } setTimeout(()=>b.textContent='Copy CSV',1500); });
   on('trDl',()=>downloadText(traceCSV(),'trace.csv','text/csv'));
   on('trPrint',printTrace);
-  on('trWalk',()=>{ S.walk={dir:'fwd'}; switchTab('details'); renderWalk(); });
+  on('trWalk',openWalk); on('trSnap',showSnapshot);
   on('crPack',printCR);
   on('crCopy',async()=>{ const b=el.querySelector('#crCopy'); try{ await navigator.clipboard.writeText(crSummaryText()); b.textContent='Copied'; }catch(e){ b.textContent="Couldn't copy"; } setTimeout(()=>b.textContent='Copy CR summary',1500); });
 }
@@ -2133,11 +2236,13 @@ function printTrace(){
     ${r.mode==='between'?`<tr><th>Result</th><td>${r.connected?`Connected through ${plural(r.path.size,'line item')}; shortest route ${plural(r.steps,'step')}${r.paths>0?'; '+plural(r.paths,'distinct route'):''}`:'Not connected'}</td></tr>`:''}
     ${route.length?`<tr><th>Module route</th><td>${route.map(k=>esc(modLabel(mod(k)))).join(' → ')}</td></tr>`:''}
     <tr><th>Line items listed</th><td>${fmt(rows.length)}</td></tr></table>
+   ${(()=>{ const sn=traceSnapshot({formulas:false}); return sn?`<img class="rp-img" src="${sn.url}" alt="Trace picture">`:''; })()}
+   ${(()=>{ const st=walkSteps(); return st.length?`<h2>Formula walkthrough</h2>${st.map((id,i)=>{ const it=S.byId.get(id); return `<div class="rp-step"><b>${i+1}. ${esc(itemLabel(it))}</b> <span class="rp-meta">${esc(modLabel(mod(it.mk)))}</span><pre>${esc(isAnon()?'•••':(it.formula||'(no formula)'))}</pre></div>`; }).join('')}<h2>All line items</h2>`:''; })()}
    <table class="rp-t"><thead><tr><th>Col</th><th>Role</th><th>Module</th><th>Line item</th><th>Format</th><th>Formula</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.col}</td><td>${esc(x.role)}</td><td>${esc(x.module)}</td><td>${esc(x.item)}</td><td>${esc(x.fmt)}</td><td class="f">${esc(x.formula)}</td></tr>`).join('')}</tbody></table>`;
   document.body.classList.add('printing'); const done=()=>{ document.body.classList.remove('printing'); window.removeEventListener('afterprint',done); };
   window.addEventListener('afterprint',done); try{ window.print(); }catch(e){ done(); } setTimeout(()=>{ if(!matchMedia('print').matches) done(); },1500);
 }
-function traceDetails(){ const el=$('details'); if(S.walk&&S.tr.res) return renderWalk(); if(!S.tr.res){ el.innerHTML='<p class="muted">Set up a trace in the Trace tab.</p>'; return; }
+function traceDetails(){ const el=$('details'); if(!S.tr.res){ el.innerHTML='<p class="muted">Set up a trace in the Trace tab.</p>'; return; }
   el.innerHTML=traceSummary(); wireSummary(el); }
 
 /* ================= Checks along the trace ================= */
@@ -2179,22 +2284,120 @@ function linkFormula(it,refs){
   for(const [a,b,id] of marks){ out+=esc(f.slice(p,a))+`<a class="fref" data-go="${id}" data-hover="${id}">${esc(f.slice(a,b))}</a>`; p=b; }
   return out+esc(f.slice(p));
 }
-function renderWalk(){
-  const el=$('details'), r=S.tr.res, dir=S.walk.dir;
-  const keep=id=>r.mode==='between'?(r.path.has(id)||trRole(id)==='from'||trRole(id)==='to'):true;
-  let ids=[...r.col.keys()].filter(keep).sort((a,b)=>r.col.get(a)-r.col.get(b)||S.byId.get(a).idx-S.byId.get(b).idx); if(dir==='back') ids.reverse();
-  const CAP=300, shown=ids.slice(0,CAP), inT=new Set(ids);
-  el.innerHTML=`<div class="title">Formula walkthrough</div><div class="sub">${dir==='back'?'Finish to start':'Start to finish'} · ${plural(ids.length,'formula step')}</div>
-   <div class="tr-actions"><button id="wkBack">← Trace summary</button><button id="wkDir">${dir==='back'?'Read forwards':'Read backwards'}</button></div>
-   ${shown.map((id,i)=>{ const it=S.byId.get(id), refs=it.ins, ro=trRole(id);
-     return `<div class="wk" data-hover="${id}"><div class="wk-h"><span class="wk-n">${i+1}</span><span class="wk-t"><a data-go="${id}">${esc(itemLabel(it))}</a> <span class="muted">· ${esc(modLabel(mod(it.mk)))}</span></span>${ro==='from'||ro==='to'?`<span class="wk-r r-${ro}">${ro==='from'?'Start':'End'}</span>`:''}</div>
-       ${it.formula?`<pre class="formula wk-f">${linkFormula(it,refs)}</pre>`:`<p class="note" style="margin:2px 0 0">No formula: ${it.ins.length?'gets its data from elsewhere':'an input, data or import line item'}.</p>`}
-       </div>`; }).join('')}
-   ${ids.length>CAP?`<p class="note">Showing the first ${CAP} steps. Narrow the trace to see the rest.</p>`:''}
-   <p class="note">Underlined names are the line items each formula uses. Click one to open it.</p>`;
-  $('wkBack').onclick=()=>{ S.walk=null; traceDetails(); switchTab('trace'); };
-  $('wkDir').onclick=()=>{ S.walk.dir=dir==='back'?'fwd':'back'; renderWalk(); };
+function walkSteps(){
+  const r=S.tr.res; const keep=id=>r.mode==='between'?(r.path.has(id)||trRole(id)==='from'||trRole(id)==='to'):true;
+  return [...r.col.keys()].filter(keep).sort((a,b)=>r.col.get(a)-r.col.get(b)||S.byId.get(a).idx-S.byId.get(b).idx);
 }
+function openWalk(){ if(!S.tr.res) return; S.walk=S.walk||{dir:'fwd',view:'cols',full:true}; $('walkModal').style.display='flex'; renderWalk(); }
+function closeWalk(){ $('walkModal').style.display='none'; }
+function renderWalk(){
+  const box=$('walkBox'), r=S.tr.res, w=S.walk, dir=w.dir;
+  let ids=walkSteps(); const inT=new Set(ids), CAP=400, num=new Map(ids.map((id,i)=>[id,i+1]));
+  const shown=ids.slice(0,CAP);
+  const lab=id=>{ const it=S.byId.get(id); return esc(itemLabel(it))+' <span class="muted">· '+esc(modLabel(mod(it.mk)))+'</span>'; };
+  const chips=(xs)=>xs.map(id=>`<span class="wx-chip" data-wk="${id}" title="${esc(modLabel(mod(S.byId.get(id).mk)))}">${num.get(id)}. ${esc(itemLabel(S.byId.get(id)))}</span>`).join('');
+  const card=(id)=>{ const it=S.byId.get(id), ro=trRole(id);
+    const uses=it.ins.map(x=>x.id).filter(x=>inT.has(x)), feeds=it.outs.map(x=>x.id).filter(x=>inT.has(x));
+    const f=it.formula?`<pre class="formula">${linkFormula(it,it.ins)}</pre>`:`<p class="note" style="margin:6px 0 0">No formula: ${it.ins.length?'gets its data from elsewhere':'an input, data or import line item'}.</p>`;
+    return `<div class="wx-card${ro==='from'||ro==='to'?' r-'+ro:''}" id="wk-${id}" data-hover="${id}"><div class="wk-h"><span class="wk-n">${num.get(id)}</span><span class="wk-t" style="white-space:normal">${lab(id)}</span>${ro==='from'||ro==='to'?`<span class="wk-r r-${ro}">${ro==='from'?'Start':'End'}</span>`:''}</div>
+      ${w.full||it.formula?f:''}
+      ${uses.length||feeds.length?`<div class="wx-rel">${uses.length?`<span>Uses</span>${chips(uses)}${uses.length>1?'<span class="wx-branch">'+uses.length+' branches join</span>':''}`:''}${feeds.length?`<span style="margin-left:${uses.length?'8px':'0'}">Feeds</span>${chips(feeds)}${feeds.length>1?'<span class="wx-branch">splits '+feeds.length+' ways</span>':''}`:''}</div>`:''}
+    </div>`; };
+  let body;
+  if(w.view==='cols'){
+    const lv=new Map(); shown.forEach(id=>{ const c=r.col.get(id); if(!lv.has(c)) lv.set(c,[]); lv.get(c).push(id); });
+    let cols=[...lv.keys()].sort((a,b)=>a-b); if(dir==='back') cols.reverse();
+    body=`<div class="wx-cols">${cols.map((c,i)=>`<div class="wx-col"><h4>Step ${dir==='back'?cols.length-i:i+1}${lv.get(c).length>1?' · '+lv.get(c).length+' in parallel':''}</h4>${lv.get(c).map(card).join('')}</div>`).join('')}</div>`;
+  } else { const xs=dir==='back'?[...shown].reverse():shown; body=`<div class="wx-list">${xs.map(card).join('')}</div>`; }
+  const fromN=r.from.map(id=>itemLabel(S.byId.get(id))).join(', '), toN=r.to.map(id=>itemLabel(S.byId.get(id))).join(', ');
+  box.innerHTML=`<div class="wx-head"><div><div class="title">Formula walkthrough</div><div class="sub">${esc(fromN||'…')} → ${esc(toN||'…')} · ${plural(ids.length,'step')} · ${dir==='back'?'finish to start':'start to finish'}</div></div><span class="spacer"></span>
+    <div class="seg"><button id="wkCols" class="${w.view==='cols'?'on':''}">By step</button><button id="wkList" class="${w.view==='list'?'on':''}">List</button></div>
+    <button id="wkDir">${dir==='back'?'Read forwards':'Read backwards'}</button><button id="wkCopy">Copy formulas</button><button id="wkSnap">Snapshot image</button><button id="wkPrint">Print / PDF</button><button id="wkClose" class="primary">Close</button></div>
+    <div class="wx-body" id="wkBody">${body}${ids.length>CAP?`<p class="note">Showing the first ${CAP} steps. Narrow the trace to see the rest.</p>`:''}
+    <p class="note" style="margin-top:12px">Underlined names are the line items a formula uses. Click one on this path to jump to its step; click anything else to open it on the map. "Uses" and "Feeds" show where branches join and split.</p></div>`;
+  const jump=id=>{ const el=$('wk-'+id); if(!el) return false; el.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}); el.classList.add('hit'); setTimeout(()=>el.classList.remove('hit'),1400); return true; };
+  box.onclick=e=>{ const c=e.target.closest('[data-wk]'); if(c) return jump(c.dataset.wk);
+    const g=e.target.closest('[data-go]'); if(g){ e.stopPropagation(); if(!jump(g.dataset.go)){ closeWalk(); switchTab('details'); goTo(g.dataset.go); } } };
+  $('wkClose').onclick=closeWalk; $('wkSnap').onclick=()=>{ closeWalk(); showSnapshot(); }; $('wkPrint').onclick=()=>{ closeWalk(); printTrace(); };
+  $('wkDir').onclick=()=>{ w.dir=dir==='back'?'fwd':'back'; renderWalk(); };
+  $('wkCols').onclick=()=>{ w.view='cols'; renderWalk(); }; $('wkList').onclick=()=>{ w.view='list'; renderWalk(); };
+  $('wkCopy').onclick=()=>{ const xs=dir==='back'?[...ids].reverse():ids; const txt=xs.map(id=>{ const it=S.byId.get(id); return `${num.get(id)}. ${modLabel(mod(it.mk))}.${itemLabel(it)}\n   ${isAnon()?'•••':(it.formula||'(no formula)')}`; }).join('\n\n');
+    const b=$('wkCopy'); navigator.clipboard.writeText(txt).then(()=>b.textContent='Copied',()=>b.textContent="Couldn't copy").then(()=>setTimeout(()=>b.textContent='Copy formulas',1500)); };
+}
+
+
+/* ================= Trace snapshot (picture + numbered formulas) ================= */
+function traceSnapshot(opt={}){
+  const r=S.tr.res; if(!r) return null;
+  const withF=opt.formulas!==false, steps=walkSteps(), num=new Map(steps.map((id,i)=>[id,i+1]));
+  const ids=[...r.col.keys()].filter(id=>S.tr.side||trRole(id)!=='side');
+  const set=new Set(ids), cols=new Map(); ids.forEach(id=>{ const c=r.col.get(id); if(!cols.has(c)) cols.set(c,[]); cols.get(c).push(id); });
+  const cks=[...cols.keys()].sort((a,b)=>a-b); cols.forEach(v=>v.sort((a,b)=>(num.get(a)||1e9)-(num.get(b)||1e9)||S.byId.get(a).idx-S.byId.get(b).idx));
+  const SC=2, CW=250, GAP=70, CH=46, VG=10, PAD=28, HEAD=118, CT=26;
+  const tall=Math.max(...cks.map(c=>cols.get(c).length));
+  const gW=PAD*2+cks.length*CW+(cks.length-1)*GAP, gH=CT+tall*(CH+VG);
+  const W=Math.max(1100,gW), mono='12px ui-monospace,Menlo,Consolas,monospace', sans='system-ui,-apple-system,Segoe UI,Arial,sans-serif';
+  const meas=document.createElement('canvas').getContext('2d');
+  const wrap=(txt,font,max)=>{ meas.font=font; const out=[]; for(const para of String(txt).split(/\n/)){ let line=''; for(const ch of para.split(/(\s+|(?<=[\]\)\+\*\/,-]))/)){ if(!ch) continue; const t=line+ch; if(meas.measureText(t).width>max&&line){ out.push(line.trimEnd()); line=ch.trimStart(); while(meas.measureText(line).width>max){ let k=line.length; while(k>1&&meas.measureText(line.slice(0,k)).width>max) k--; out.push(line.slice(0,k)); line=line.slice(k); } } else line=t; } out.push(line); } return out; };
+  const FCW=Math.min(980,W-PAD*2), NC=Math.max(1,Math.floor((W-PAD*2+30)/(FCW+30)));
+  let fl=[]; if(withF){ const FW=FCW-40, MAXL=2400; let n=0;
+    for(const id of steps){ const it=S.byId.get(id); const f=isAnon()?'•••':(it.formula||'(no formula: input, data or import line item)');
+      const ls=wrap(f,mono,FW); fl.push({id,ls,head:`${num.get(id)}. ${itemLabel(it)}  ·  ${modLabel(mod(it.mk))}`}); n+=ls.length+2; if(n>MAXL){ fl.push({more:steps.length-fl.length}); break; } } }
+  const eh=x=>x.more!=null?24:x.ls.length*17+34;
+  const tot=fl.reduce((a,x)=>a+eh(x),0), target=tot/NC; const fcols=[[]]; let acc=0;
+  for(const x of fl){ if(acc>=target&&fcols.length<NC){ fcols.push([]); acc=0; } fcols[fcols.length-1].push(x); acc+=eh(x); }
+  const fH=withF?(48+Math.max(...fcols.map(c=>c.reduce((a,x)=>a+eh(x),0)))):0;
+  const H=HEAD+gH+PAD+fH+30;
+  const cv=document.createElement('canvas'); cv.width=W*SC; cv.height=Math.min(H*SC,32000); const g=cv.getContext('2d'); g.scale(SC,SC);
+  g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+  // header
+  g.fillStyle='#0A2F46'; g.fillRect(0,0,W,6); g.fillStyle='#FF6100'; g.fillRect(0,6,W,2);
+  const title=r.mode==='between'?'Dependency trace':r.mode==='from'?'Impact report':'Driver report';
+  g.fillStyle='#0A2F46'; g.font='600 20px '+sans; g.fillText(title,PAD,40);
+  const nm=a=>a.map(id=>itemLabel(S.byId.get(id))+' ('+modLabel(mod(S.byId.get(id).mk))+')').join(', ');
+  g.font='13px '+sans; g.fillStyle='#3B596B';
+  const line2=(r.from.length?'From: '+nm(r.from):'')+(r.from.length&&r.to.length?'   →   ':'')+(r.to.length?'To: '+nm(r.to):'');
+  g.fillText(wrap(line2,'13px '+sans,W-PAD*2)[0],PAD,62);
+  const route=trModuleRoute().map(k=>modLabel(mod(k))).join(' → ');
+  const stat=(r.mode==='between'?(r.connected?`${plural(r.path.size,'line item')} on the path · shortest route ${plural(r.steps,'step')}${r.paths>0?' · '+plural(r.paths,'route'):''}`:'Not connected'):plural(ids.length,'line item'))+(withF?` · ${plural(steps.length,'numbered formula step')} below`:'');
+  g.fillText(stat,PAD,82); g.fillStyle='#6C8290'; g.font='12px '+sans; g.fillText(wrap('Module route: '+route,'12px '+sans,W-PAD*2)[0],PAD,101);
+  g.textAlign='right'; g.fillText(`${APP_NAME} · ${new Date().toLocaleString()}${isAnon()?' · anonymised':''}`,W-PAD,40); g.textAlign='left';
+  // layout
+  const pos=new Map(), x0=PAD+(W-gW)/2;
+  cks.forEach((c,ci)=>{ const x=x0+ci*(CW+GAP); g.fillStyle='#6C8290'; g.font='600 10.5px '+sans; g.fillText(trColTitle(cols.get(c),ci).toUpperCase(),x,HEAD+12);
+    cols.get(c).forEach((id,k)=>pos.set(id,{x,y:HEAD+CT+k*(CH+VG)})); });
+  // edges
+  const onPath=id=>num.has(id);
+  for(const id of ids){ const it=S.byId.get(id), b=pos.get(id); for(const y of it.ins){ if(!set.has(y.id)) continue; const a=pos.get(y.id); if(a.x>=b.x) continue;
+      const hot=onPath(id)&&onPath(y.id); g.strokeStyle=hot?'#FF6100':'#CED5DA'; g.lineWidth=hot?1.8:1; g.setLineDash(hot?[]:[4,3]);
+      const ax=a.x+CW, ay=a.y+CH/2, bx=b.x, by=b.y+CH/2, m=(bx-ax)/2; g.beginPath(); g.moveTo(ax,ay); g.bezierCurveTo(ax+m,ay,bx-m,by,bx,by); g.stroke(); } }
+  g.setLineDash([]);
+  // cards
+  const clip=(t,font,max)=>{ g.font=font; if(g.measureText(t).width<=max) return t; while(t.length>1&&g.measureText(t+'…').width>max) t=t.slice(0,-1); return t+'…'; };
+  for(const id of ids){ const it=S.byId.get(id), p=pos.get(id), n=num.get(id), ro=trRole(id), L=mod(it.mk).layer;
+    g.fillStyle=n?'#fff':'#F5F7F8'; g.strokeStyle=ro==='from'?'#FF6100':ro==='to'?'#5858E9':'#CED5DA'; g.lineWidth=ro==='from'||ro==='to'?1.6:1;
+    g.fillRect(p.x,p.y,CW,CH); g.strokeRect(p.x+.5,p.y+.5,CW-1,CH-1); g.fillStyle=LAYER_COLOR[L]||'#9DACB5'; g.fillRect(p.x,p.y,3,CH);
+    let tx=p.x+12; if(n){ g.fillStyle='#0A2F46'; g.fillRect(p.x+10,p.y+10,22,20); g.fillStyle='#fff'; g.font='600 11px '+sans; g.textAlign='center'; g.fillText(String(n),p.x+21,p.y+24); g.textAlign='left'; tx=p.x+40; }
+    g.fillStyle=n?'#0A2F46':'#6C8290'; g.fillText(clip(itemLabel(it),(n?'600 ':'')+'12.5px '+sans,p.x+CW-tx-8),tx,p.y+20);
+    g.fillStyle='#6C8290'; g.fillText(clip(modLabel(mod(it.mk)),'11px '+sans,p.x+CW-tx-8),tx,p.y+36); }
+  // formulas
+  if(withF){ let y0=HEAD+gH+PAD+10; g.fillStyle='#E2E6E9'; g.fillRect(PAD,y0-14,W-PAD*2,1);
+    g.fillStyle='#0A2F46'; g.font='600 15px '+sans; g.fillText('Formula walkthrough',PAD,y0+12); y0+=38;
+    fcols.forEach((col,ci)=>{ const fx=PAD+ci*(FCW+30); let y=y0;
+      for(const x of col){ if(x.more!=null){ g.fillStyle='#B33114'; g.font='12px '+sans; g.fillText(`…and ${x.more} more steps. Narrow the trace or use the walkthrough window to see them.`,fx,y); y+=24; continue; }
+        g.fillStyle='#0A2F46'; g.font='600 12.5px '+sans; g.fillText(clip(x.head,'600 12.5px '+sans,FCW),fx,y); y+=8;
+        g.fillStyle='#F5F7F8'; g.fillRect(fx+20,y,FCW-20,x.ls.length*17+8); g.fillStyle='#0A2F46'; g.font=mono;
+        x.ls.forEach((l,i)=>g.fillText(l,fx+30,y+16+i*17)); y+=x.ls.length*17+26; } }); }
+  return {url:cv.toDataURL('image/png'),graphH:HEAD+gH+PAD,w:W,h:H};
+}
+function snapName(){ const r=S.tr.res, a=r.from[0]?itemLabel(S.byId.get(r.from[0])):'', b=r.to[0]?itemLabel(S.byId.get(r.to[0])):'';
+  return ('trace '+[a,b].filter(Boolean).join(' to ')).replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase().slice(0,80)+'.png'; }
+function showSnapshot(){ const s=traceSnapshot(); if(!s) return; const m=$('modal');
+  m.querySelector('b').textContent='Trace snapshot';
+  m.querySelector('.note').innerHTML=`The trace picture with numbered steps, and the formula for each step below it. Numbers match the formula walkthrough. <a id="snapDl" href="${s.url}" download="${esc(snapName())}">Download PNG</a> · <a id="snapNoF" href="#">${S.snapNoF?'Include formulas':'Picture only'}</a>`;
+  if(S.snapNoF){ const t=traceSnapshot({formulas:false}); $('pngImg').src=t.url; $('snapDl').href=t.url; } else $('pngImg').src=s.url;
+  $('pngImg').alt='Trace snapshot'; m.style.display='flex';
+  $('snapNoF').onclick=e=>{ e.preventDefault(); S.snapNoF=!S.snapNoF; showSnapshot(); }; }
 
 /* ================= Change request pack ================= */
 function crData(){
@@ -2280,6 +2483,8 @@ function openRules(){
 function updateRulesBtn(){ const n=parseLayerRules((()=>{ try{ return localStorage.getItem(RULES_KEY)||''; }catch(e){ return ''; } })()).rules.length; $('rulesBtn').textContent=n?`DISCO rules (${n})`:'DISCO rules…'; }
 $('rulesBtn').onclick=openRules;
 $('rulesModal').onclick=e=>{ if(e.target.id==='rulesModal') $('rulesModal').style.display='none'; };
+$('walkModal').onclick=e=>{ if(e.target.id==='walkModal') closeWalk(); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('walkModal').style.display==='flex') closeWalk(); });
 $('aboutBtn').onclick=()=>$('aboutModal').style.display='flex';
 $('aboutModal').onclick=e=>{ if(e.target.id==='aboutModal'||e.target.id==='aboutClose') $('aboutModal').style.display='none'; };
 loadRules(); updateRulesBtn(); if(FEATURES.cleanup) $('cleanupTab').hidden=false;
@@ -2293,7 +2498,7 @@ $('anon').onchange=()=>{ if(!S.g) return; $('search').value=''; $('results').sty
 $('zin').onclick=()=>$('sheet').style.display==='block'?setZoom(SZ*1.15):cy&&cy.animate({zoom:{level:cy.zoom()*1.3,renderedPosition:{x:cy.width()/2,y:cy.height()/2}}},{duration:200});
 $('zout').onclick=()=>$('sheet').style.display==='block'?setZoom(SZ/1.15):cy&&cy.animate({zoom:{level:cy.zoom()/1.3,renderedPosition:{x:cy.width()/2,y:cy.height()/2}}},{duration:200});
 $('zfit').onclick=()=>$('sheet').style.display==='block'?(()=>{ const w=$('sheet').querySelector('.sh-wrap'); setZoom(1); setZoom(Math.min(1,$('sheet').clientWidth/w.scrollWidth)); })():cy&&cy.animate({fit:{eles:cy.elements(),padding:40}},{duration:300});
-$('pngBtn').onclick=()=>{ if($('sheet').style.display==='block'){ $('pngImg').removeAttribute('src'); $('pngImg').alt=''; $('modal').querySelector('.note').textContent='Image export works on the map views (Model, Layer and Module lineage). For blueprint tables, use your browser\'s screenshot tool or Print to PDF.'; $('modal').style.display='flex'; return; } $('modal').querySelector('.note').textContent='Right-click or long-press the image to save it.'; if(!cy||!cy.nodes().length) return; $('pngImg').src=cy.png({full:true,scale:cy.nodes().length>600?1:2,bg:T().bg,maxWidth:5000,maxHeight:5000}); $('modal').style.display='flex'; };
+$('pngBtn').onclick=()=>{ $('modal').querySelector('b').textContent='Export image'; if(S.g&&S.nav.level==='trace'&&S.tr.res) return showSnapshot(); if($('sheet').style.display==='block'){ $('pngImg').removeAttribute('src'); $('pngImg').alt=''; $('modal').querySelector('.note').textContent='Image export works on the map views (Model, Layer and Module lineage). For blueprint tables, use your browser\'s screenshot tool or Print to PDF.'; $('modal').style.display='flex'; return; } $('modal').querySelector('.note').textContent='Right-click or long-press the image to save it.'; if(!cy||!cy.nodes().length) return; $('pngImg').src=cy.png({full:true,scale:cy.nodes().length>600?1:2,bg:T().bg,maxWidth:5000,maxHeight:5000}); $('modal').style.display='flex'; };
 $('modalClose').onclick=()=>$('modal').style.display='none';
 $('modal').onclick=e=>{ if(e.target.id==='modal') $('modal').style.display='none'; };
 function switchTab(t){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); ['details','trace','cleanup','profile','insights','changes'].forEach(id=>$(id).style.display=t===id?'block':'none'); }

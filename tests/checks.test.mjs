@@ -146,7 +146,7 @@ test('the sample model shows one finding for each check it was built to show', (
   const r = parse(readFileSync(new URL('../examples/sample-model.csv', import.meta.url), 'utf8'));
   assert.deepEqual(findings(r, 'Inputs in calculation modules'), ['CAL03 Department Cost.Budget']);
   assert.deepEqual(findings(r, 'Subsidiary views'), ['SYS01 Time Settings.Forecast Start']);
-  assert.deepEqual(findings(r, 'Repeated formulas'), ['CAL03 Department Cost.Forecast Cost', 'REP02 Cost per Head.Position Cost']);
+  assert.deepEqual(findings(r, 'Repeated formulas'), ['CAL03 Department Cost.Forecast Cost', 'CAL10 Training Cost.Department FTE', 'REP01 Workforce Dashboard.Net FTE', 'REP02 Cost per Head.Position Cost']);
   assert.deepEqual(findings(r, 'Hard-coded numbers in formulas', true), [
     'CAL02 Position Cost.Monthly Salary [12]',
     'CAL03 Department Cost.Contractor Buffer [1.15]',

@@ -6,13 +6,15 @@ Line of Sight turns a planning model's line item export into a map you can walk 
 
 **Open it:** [applies-to-everyone.github.io/line-of-sight](https://applies-to-everyone.github.io/line-of-sight/), or download [`index.html`](index.html) and open it in any modern browser. It's one file, it works offline, and your export never leaves your machine.
 
-![A trace from Requested FTE in the hiring plan to Net FTE on the workforce dashboard, with the other inputs that feed the path shown greyed out.](docs/screenshots/trace.png)
+![Modules view of a trace from Requested FTE in the hiring plan to Cost per FTE on the executive summary: 29 line items across 12 modules, branching through vacancies, hiring, allowances, training and reporting currency.](docs/screenshots/trace.png)
 
 ## What you can do with it
 
 **Follow a number from input to outcome.** In the **Trace** tab, add one or more starting line items (From) and one or more end points (To). You get the full route laid out left to right, how many line items and modules it crosses, the shortest number of steps, and every other input that joins the path. Add steps upstream or downstream to widen the view.
 
-**Read the logic in order.** **Formula walkthrough** lists each formula on the route, numbered from start to finish (or finish to start). Every line item a formula uses is underlined, so you can click straight through to it.
+**Read the logic in order.** **Formula walkthrough** opens a large window with every formula on the route in full, numbered from start to finish (or finish to start). See it **By step**, with parallel branches side by side, or as a **List**. Each step shows which steps it uses and feeds, so you can see where branches join and split, and every line item a formula uses is underlined so you can click straight to it. **Copy formulas** gives you the lot as text.
+
+**Share a trace as one picture.** **Snapshot image** (or **Export image** while you're on a trace) draws the trace with numbered steps and puts each step's formula underneath, so the picture and the walkthrough line up. Download it as a PNG, switch to picture only, or use **Print / PDF** for a report with the picture, the walkthrough and every line item.
 
 **Size a change.** Pick only a From to see everything it touches and which outputs it ends up in. Pick only a To to see every input behind it. Every line item also has **Trace from here**, **Trace to here** and **Impact report** buttons, and **Change request pack** prints the lot as a report.
 
@@ -22,27 +24,30 @@ Line of Sight turns a planning model's line item export into a map you can walk 
 
 **See what changed between versions.** Load the current export, click **Compare…** and pick an older one. **Changes** lists added, removed and edited line items, new or broken links, and checks that were fixed or introduced.
 
-![Formula walkthrough: four numbered steps from Requested FTE to Net FTE on the dashboard, with each referenced line item underlined.](docs/screenshots/walkthrough.png)
+![Formula walkthrough window, By step view: the first four steps from Requested FTE, with full formulas, and Uses and Feeds chips showing where the path splits three ways and two branches join.](docs/screenshots/walkthrough.png)
+
+![Trace snapshot: Overtime % through allowances, position cost, department cost and reporting currency to Total People Cost, with numbered steps on the picture and each step's formula below.](docs/screenshots/snapshot.png)
 
 ## Try it in a minute
 
-Click **Try sample model**. It loads a small, entirely made-up **workforce planning** model:
+Click **Try sample model**. It loads a made-up **workforce planning** model with 32 modules and 117 line items, big enough to show long calculation chains and branches:
 
 | Layer | Modules |
 |---|---|
-| System | Time settings, position attributes (department, grade, location, planned dates), grade attributes (salary midpoint, bonus target) |
-| Data | HRIS snapshot (employee FTE and position), payroll actuals by department |
-| Input | Pay assumptions by location, a hiring plan by position, attrition assumptions by department |
-| Calculation | Position FTE (active, filled, planned, leavers, net), position cost (base, merit, salary, bonus, employer costs), department cost (actual vs forecast, budget, variance), vacancies |
-| Output | Workforce dashboard, cost per head |
+| System | Time settings and working days, position attributes (department, grade, location, planned dates, shift based), grade attributes, department attributes |
+| Data | HRIS snapshot, payroll actuals, contractor invoices, recruitment pipeline (accepted offers and start dates) |
+| Input | Pay assumptions by location, hiring plan by position, attrition and backfill, contractor plan, overtime and shift allowances, recruitment costs, training and FX |
+| Calculation | Position FTE, vacancies, hiring timeline (expected start, starters, months open), position cost, allowances, leavers and backfill, recruitment cost, contractor cost, training cost, department cost, reporting currency, headcount bridge |
+| Output | Workforce dashboard, cost per head, headcount movement, recruitment tracker, executive summary |
 
-A few things are wrong with it on purpose so the checks have something to find: a budget input sitting in a calculation module, a dashboard figure fed back into a calculation, a hard-coded 1.15 buffer, and a formula repeated in two places.
+A few things are wrong with it on purpose so the checks have something to find: a budget input sitting in a calculation module, a dashboard figure fed back into a calculation, a hard-coded 1.15 buffer, formulas repeated in different modules, and some line items nothing uses.
 
 Good traces to try:
 
+- **Requested FTE** (hiring plan) → **Cost per FTE** (executive summary): 29 steps that split through vacancies, hiring, allowances and training, then join again in reporting currency
+- **Overtime %** (allowances) → **Total People Cost** (reporting currency)
 - **Merit Increase %** (pay assumptions) → **Variance** (workforce dashboard)
-- **Requested FTE** (hiring plan) → **Net FTE** (workforce dashboard)
-- Impact report on **Monthly Attrition %**
+- Impact report on **Monthly Attrition %**, or a driver report on **Closing FTE** (headcount bridge)
 
 To try **Compare**, load [`examples/sample-model.csv`](examples/sample-model.csv) and compare it with [`examples/sample-model-older.csv`](examples/sample-model-older.csv). In the older version, merit was a hard-coded 3% and a legacy pay band module was still hanging around.
 

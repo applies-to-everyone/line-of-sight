@@ -109,9 +109,9 @@ test('reports nothing when the exports are the same', () => {
 test('the two sample files differ in the ways the older one was built to show', () => {
   const read = (f) => { const r = parse(readFileSync(new URL(`../examples/${f}`, import.meta.url), 'utf8')); return { items: r.items, byName: r.mods, edges: r.edges }; };
   const r = core.compareModels(read('sample-model-older.csv'), read('sample-model.csv'));
-  assert.deepEqual(r.modules.removed.map((m) => m.name), ['INP04 Legacy Pay Bands']);
+  assert.deepEqual(r.modules.removed.map((m) => m.name), ['INP99 Legacy Pay Bands']);
   assert.deepEqual(r.items.added.map(name).sort(), ['CAL03 Department Cost.Contractor Buffer', 'CAL03 Department Cost.Status', 'REP02 Cost per Head.Position Cost']);
-  assert.deepEqual(r.items.removed.map(name).sort(), ['INP04 Legacy Pay Bands.Band Uplift %', 'REP02 Cost per Head.Headcount Cost']);
+  assert.deepEqual(r.items.removed.map(name).sort(), ['INP99 Legacy Pay Bands.Band Uplift %', 'REP02 Cost per Head.Headcount Cost']);
   assert.deepEqual(r.items.changed.map((c) => `${name(c.after)}: ${c.diffs.map((d) => d.label)}`).sort(), ['CAL02 Position Cost.Merit Uplift: Formula', 'CAL03 Department Cost.Variance %: Summary']);
   assert.deepEqual(r.links.added.map(([s, t]) => `${name(s)} -> ${name(t)}`), [
     'INP01 Pay Assumptions.Merit Increase % -> CAL02 Position Cost.Merit Uplift',

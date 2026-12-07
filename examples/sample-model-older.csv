@@ -1,18 +1,24 @@
 ,Format,Formula,Summary,Applies To,Time Scale,Versions,Cell Count,Calculation Effort,Module Name
 --- SYSTEM ---,,,,,,,,,
-SYS01 Time Settings,,,,-,Month,Not Applicable,49,,
+SYS01 Time Settings,,,,-,Month,Not Applicable,73,,
 Forecast Start,Date,,None,-,Not Applicable,Not Applicable,1,00.00%,SYS01 Time Settings
 Is Actual,Boolean,START() < Forecast Start,None,-,Month,Not Applicable,24,00.01%,SYS01 Time Settings
 Is Forecast,Boolean,NOT Is Actual,None,-,Month,Not Applicable,24,00.01%,SYS01 Time Settings
+Working Days,Number,,Sum,-,Month,Not Applicable,24,00.00%,SYS01 Time Settings
 SYS02 Position Attributes,,,,Position,Not Applicable,Not Applicable,3600,,
 Department,List: Department,,None,-,Not Applicable,Not Applicable,600,00.00%,SYS02 Position Attributes
 Grade,List: Grade,,None,-,Not Applicable,Not Applicable,600,00.00%,SYS02 Position Attributes
 Location,List: Location,,None,-,Not Applicable,Not Applicable,600,00.00%,SYS02 Position Attributes
 Planned Start,Date,,None,-,Not Applicable,Not Applicable,600,00.00%,SYS02 Position Attributes
 Planned End,Date,,None,-,Not Applicable,Not Applicable,600,00.00%,SYS02 Position Attributes
+Shift Based?,Boolean,,None,-,Not Applicable,Not Applicable,600,00.00%,SYS02 Position Attributes
 SYS03 Grade Attributes,,,,Grade,Not Applicable,Not Applicable,24,,
 Salary Midpoint,Number,,None,-,Not Applicable,Not Applicable,12,00.00%,SYS03 Grade Attributes
 Bonus Target %,Number (%),,None,-,Not Applicable,Not Applicable,12,00.00%,SYS03 Grade Attributes
+SYS04 Department Attributes,,,,Department,Not Applicable,Not Applicable,45,,
+Primary Location,List: Location,,None,-,Not Applicable,Not Applicable,15,00.00%,SYS04 Department Attributes
+Function,List: Function,,None,-,Not Applicable,Not Applicable,15,00.00%,SYS04 Department Attributes
+Budget Owner,Text,,None,-,Not Applicable,Not Applicable,15,00.00%,SYS04 Department Attributes
 --- DATA & INPUTS ---,,,,,,,,,
 DAT01 HRIS Snapshot,,,,Employee,Not Applicable,Not Applicable,1500,,
 Position,List: Position,,None,-,Not Applicable,Not Applicable,500,00.00%,DAT01 HRIS Snapshot
@@ -20,6 +26,11 @@ FTE,Number,,Sum,-,Not Applicable,Not Applicable,500,00.00%,DAT01 HRIS Snapshot
 Hire Date,Date,,None,-,Not Applicable,Not Applicable,500,00.00%,DAT01 HRIS Snapshot
 DAT02 Payroll Actuals,,,,Department,Month,Actual,360,,
 Payroll Cost,Number,,Sum,-,Month,Actual,360,00.00%,DAT02 Payroll Actuals
+DAT03 Contractor Invoices,,,,Department,Month,Actual,360,,
+Invoiced Amount,Number,,Sum,-,Month,Actual,360,00.00%,DAT03 Contractor Invoices
+DAT04 Recruitment Pipeline,,,,Position,Not Applicable,Not Applicable,1200,,
+Offer Accepted?,Boolean,,None,-,Not Applicable,Not Applicable,600,00.00%,DAT04 Recruitment Pipeline
+Agreed Start Date,Date,,None,-,Not Applicable,Not Applicable,600,00.00%,DAT04 Recruitment Pipeline
 INP01 Pay Assumptions,,,,Location,Not Applicable,Not Applicable,32,,
 Merit Increase %,Number (%),,None,-,Not Applicable,Not Applicable,8,00.00%,INP01 Pay Assumptions
 Employer Tax %,Number (%),,None,-,Not Applicable,Not Applicable,8,00.00%,INP01 Pay Assumptions
@@ -27,43 +38,117 @@ Pension Rate %,Number (%),,None,-,Not Applicable,Not Applicable,8,00.00%,INP01 P
 Benefits per FTE,Number,,None,-,Not Applicable,Not Applicable,8,00.00%,INP01 Pay Assumptions
 INP02 Hiring Plan,,,,Position,Month,Not Applicable,14400,,
 Requested FTE,Number,,Sum,-,Month,Not Applicable,14400,00.00%,INP02 Hiring Plan
-INP03 Attrition Assumptions,,,,Department,Not Applicable,Not Applicable,30,,
+INP03 Attrition Assumptions,,,,Department,Not Applicable,Not Applicable,45,,
 Monthly Attrition %,Number (%),,None,-,Not Applicable,Not Applicable,15,00.00%,INP03 Attrition Assumptions
 Months to Fill,Number,,None,-,Not Applicable,Not Applicable,15,00.00%,INP03 Attrition Assumptions
-INP04 Legacy Pay Bands,,,,Grade,Not Applicable,Not Applicable,12,,
-Band Uplift %,Number (%),,None,-,Not Applicable,Not Applicable,12,00.00%,INP04 Legacy Pay Bands
+Backfill %,Number (%),,None,-,Not Applicable,Not Applicable,15,00.00%,INP03 Attrition Assumptions
+INP04 Contractor Plan,,,,Department,Month,All,1080,,
+Contractor FTE,Number,,Sum,-,Month,All,360,00.00%,INP04 Contractor Plan
+Day Rate,Number,,None,-,Month,All,360,00.00%,INP04 Contractor Plan
+INP05 Allowances,,,,Department,Not Applicable,Not Applicable,30,,
+Overtime %,Number (%),,None,-,Not Applicable,Not Applicable,15,00.00%,INP05 Allowances
+Shift Allowance per FTE,Number,,None,-,Not Applicable,Not Applicable,15,00.00%,INP05 Allowances
+INP06 Recruitment Assumptions,,,,Department,Not Applicable,Not Applicable,45,,
+Agency Fee %,Number (%),,None,-,Not Applicable,Not Applicable,15,00.00%,INP06 Recruitment Assumptions
+Advertising per Hire,Number,,None,-,Not Applicable,Not Applicable,15,00.00%,INP06 Recruitment Assumptions
+Average Starting Salary,Number,,None,-,Not Applicable,Not Applicable,15,00.00%,INP06 Recruitment Assumptions
+INP07 Training and FX,,,,Location,Not Applicable,Not Applicable,16,,
+Training per FTE,Number,,None,-,Not Applicable,Not Applicable,8,00.00%,INP07 Training and FX
+FX to Reporting,Number,,None,-,Not Applicable,Not Applicable,8,00.00%,INP07 Training and FX
+INP99 Legacy Pay Bands,,,,Grade,Not Applicable,Not Applicable,12,,
+Band Uplift %,Number (%),,None,-,Not Applicable,Not Applicable,12,00.00%,INP99 Legacy Pay Bands
 --- CALCULATIONS ---,,,,,,,,,
 CAL01 Position FTE,,,,Position,Month,Not Applicable,72000,,
 Active?,Boolean,START() >= 'SYS02 Position Attributes'.Planned Start AND START() < 'SYS02 Position Attributes'.Planned End,Any,-,Month,Not Applicable,14400,01.40%,CAL01 Position FTE
 Filled FTE,Number,DAT01 HRIS Snapshot.FTE[SUM: DAT01 HRIS Snapshot.Position],Sum,-,Month,Not Applicable,14400,03.20%,CAL01 Position FTE
 Planned FTE,Number,"IF Active? THEN MAX(Filled FTE, INP02 Hiring Plan.Requested FTE) ELSE 0",Sum,-,Month,Not Applicable,14400,02.60%,CAL01 Position FTE
 Leavers FTE,Number,Filled FTE * INP03 Attrition Assumptions.Monthly Attrition %[LOOKUP: 'SYS02 Position Attributes'.Department],Sum,-,Month,Not Applicable,14400,02.10%,CAL01 Position FTE
-Net FTE,Number,Planned FTE - Leavers FTE,Sum,-,Month,Not Applicable,14400,01.30%,CAL01 Position FTE
+Net FTE,Number,Planned FTE - Leavers FTE + CAL05 Hiring Timeline.Starters FTE,Sum,-,Month,Not Applicable,14400,01.30%,CAL01 Position FTE
+CAL04 Vacancies,,,,Position,Month,Not Applicable,28800,,
+Open Role?,Boolean,CAL01 Position FTE.Planned FTE > CAL01 Position FTE.Filled FTE,Any,-,Month,Not Applicable,14400,01.80%,CAL04 Vacancies
+Vacant FTE,Number,IF Open Role? THEN CAL01 Position FTE.Planned FTE - CAL01 Position FTE.Filled FTE ELSE 0,Sum,-,Month,Not Applicable,14400,02.20%,CAL04 Vacancies
+CAL05 Hiring Timeline,,,,Position,Month,Not Applicable,57600,,
+Expected Start,Date,"IF DAT04 Recruitment Pipeline.Offer Accepted? THEN DAT04 Recruitment Pipeline.Agreed Start Date ELSE ADDMONTHS('SYS02 Position Attributes'.Planned Start, INP03 Attrition Assumptions.Months to Fill[LOOKUP: 'SYS02 Position Attributes'.Department])",None,-,Month,Not Applicable,14400,03.90%,CAL05 Hiring Timeline
+Starts This Month?,Boolean,START() <= Expected Start AND END() >= Expected Start,Any,-,Month,Not Applicable,14400,01.70%,CAL05 Hiring Timeline
+Starters FTE,Number,IF Starts This Month? THEN CAL04 Vacancies.Vacant FTE ELSE 0,Sum,-,Month,Not Applicable,14400,01.90%,CAL05 Hiring Timeline
+Months Open,Number,IF CAL04 Vacancies.Open Role? THEN PREVIOUS(Months Open) + 1 ELSE 0,Sum,-,Month,Not Applicable,14400,02.40%,CAL05 Hiring Timeline
 CAL02 Position Cost,,,,Position,Month,All,72000,,
 Annual Base,Number,SYS03 Grade Attributes.Salary Midpoint[LOOKUP: 'SYS02 Position Attributes'.Grade],Sum,-,Month,All,12000,02.80%,CAL02 Position Cost
 Merit Uplift,Number,IF 'SYS01 Time Settings'.Is Forecast THEN Annual Base * 0.03 ELSE 0,Sum,-,Month,All,12000,03.50%,CAL02 Position Cost
 Monthly Salary,Number,(Annual Base + Merit Uplift) / 12 * CAL01 Position FTE.Net FTE,Sum,-,Month,All,12000,04.10%,CAL02 Position Cost
 Bonus,Number,Monthly Salary * SYS03 Grade Attributes.Bonus Target %[LOOKUP: 'SYS02 Position Attributes'.Grade],Sum,-,Month,All,12000,03.30%,CAL02 Position Cost
-Employer Costs,Number,(Monthly Salary + Bonus) * (INP01 Pay Assumptions.Employer Tax %[LOOKUP: 'SYS02 Position Attributes'.Location] + INP01 Pay Assumptions.Pension Rate %[LOOKUP: 'SYS02 Position Attributes'.Location]) + CAL01 Position FTE.Net FTE * INP01 Pay Assumptions.Benefits per FTE[LOOKUP: 'SYS02 Position Attributes'.Location],Sum,-,Month,All,12000,06.90%,CAL02 Position Cost
-Total Cost,Number,Monthly Salary + Bonus + Employer Costs,Sum,-,Month,All,12000,02.40%,CAL02 Position Cost
-CAL03 Department Cost,,,,Department,Month,All,2160,,
+Employer Costs,Number,(Monthly Salary + Bonus + CAL09 Allowances.Total Allowances) * (INP01 Pay Assumptions.Employer Tax %[LOOKUP: 'SYS02 Position Attributes'.Location] + INP01 Pay Assumptions.Pension Rate %[LOOKUP: 'SYS02 Position Attributes'.Location]) + CAL01 Position FTE.Net FTE * INP01 Pay Assumptions.Benefits per FTE[LOOKUP: 'SYS02 Position Attributes'.Location],Sum,-,Month,All,12000,06.90%,CAL02 Position Cost
+Total Cost,Number,Monthly Salary + Bonus + CAL09 Allowances.Total Allowances + Employer Costs,Sum,-,Month,All,12000,02.40%,CAL02 Position Cost
+CAL09 Allowances,,,,Position,Month,All,72000,,
+Overtime,Number,CAL02 Position Cost.Monthly Salary * INP05 Allowances.Overtime %[LOOKUP: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,24000,02.70%,CAL09 Allowances
+Shift Allowance,Number,IF 'SYS02 Position Attributes'.Shift Based? THEN CAL01 Position FTE.Net FTE * INP05 Allowances.Shift Allowance per FTE[LOOKUP: 'SYS02 Position Attributes'.Department] ELSE 0,Sum,-,Month,All,24000,02.50%,CAL09 Allowances
+Total Allowances,Number,Overtime + Shift Allowance,Sum,-,Month,All,24000,01.10%,CAL09 Allowances
+CAL06 Leavers and Backfill,,,,Department,Month,All,1440,,
+Leavers,Number,CAL01 Position FTE.Leavers FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,360,02.30%,CAL06 Leavers and Backfill
+Backfill Hires,Number,Leavers * INP03 Attrition Assumptions.Backfill %,Sum,-,Month,All,360,00.60%,CAL06 Leavers and Backfill
+Cumulative Leavers,Number,PREVIOUS(Cumulative Leavers) + Leavers,Sum,-,Month,All,360,00.70%,CAL06 Leavers and Backfill
+Net Reduction,Number,Leavers - Backfill Hires,Sum,-,Month,All,360,00.50%,CAL06 Leavers and Backfill
+CAL07 Recruitment Cost,,,,Department,Month,All,1800,,
+New Hires,Number,CAL05 Hiring Timeline.Starters FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,360,02.60%,CAL07 Recruitment Cost
+Total Hires,Number,New Hires + CAL06 Leavers and Backfill.Backfill Hires,Sum,-,Month,All,360,00.60%,CAL07 Recruitment Cost
+Agency Fees,Number,Total Hires * INP06 Recruitment Assumptions.Average Starting Salary * INP06 Recruitment Assumptions.Agency Fee %,Sum,-,Month,All,360,00.80%,CAL07 Recruitment Cost
+Advertising,Number,Total Hires * INP06 Recruitment Assumptions.Advertising per Hire,Sum,-,Month,All,360,00.50%,CAL07 Recruitment Cost
+Total Recruitment Cost,Number,Agency Fees + Advertising,Sum,-,Month,All,360,00.40%,CAL07 Recruitment Cost
+CAL08 Contractor Cost,,,,Department,Month,All,1440,,
+Planned Contractor Cost,Number,INP04 Contractor Plan.Contractor FTE * INP04 Contractor Plan.Day Rate * 'SYS01 Time Settings'.Working Days,Sum,-,Month,All,360,00.90%,CAL08 Contractor Cost
+Actual Contractor Cost,Number,DAT03 Contractor Invoices.Invoiced Amount,Sum,-,Month,All,360,00.40%,CAL08 Contractor Cost
+Contractor Cost,Number,IF 'SYS01 Time Settings'.Is Actual THEN Actual Contractor Cost ELSE Planned Contractor Cost,Sum,-,Month,All,360,00.70%,CAL08 Contractor Cost
+Contractor FTE,Number,INP04 Contractor Plan.Contractor FTE,Sum,-,Month,All,360,00.30%,CAL08 Contractor Cost
+CAL10 Training Cost,,,,Department,Month,All,720,,
+Department FTE,Number,CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,360,02.90%,CAL10 Training Cost
+Training Cost,Number,Department FTE * INP07 Training and FX.Training per FTE[LOOKUP: 'SYS04 Department Attributes'.Primary Location],Sum,-,Month,All,360,00.80%,CAL10 Training Cost
+CAL03 Department Cost,,,,Department,Month,All,2880,,
 Forecast Cost,Number,CAL02 Position Cost.Total Cost[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,360,05.20%,CAL03 Department Cost
 Blended Cost,Number,IF 'SYS01 Time Settings'.Is Actual THEN DAT02 Payroll Actuals.Payroll Cost ELSE Forecast Cost,Sum,-,Month,All,360,01.70%,CAL03 Department Cost
 Budget,Number,,Sum,-,Month,All,360,00.00%,CAL03 Department Cost
-Variance,Number,Blended Cost - Budget,Sum,-,Month,All,360,00.80%,CAL03 Department Cost
+Variance,Number,CAL11 Reporting Currency.Total People Cost - Budget,Sum,-,Month,All,360,00.80%,CAL03 Department Cost
 Variance %,Number (%),IF Budget = 0 THEN 0 ELSE Variance / Budget,None,-,Month,All,360,00.90%,CAL03 Department Cost
-Last Dashboard Cost,Number,'REP01 Workforce Dashboard'.Total Cost,Sum,-,Month,All,360,00.30%,CAL03 Department Cost
-CAL04 Vacancies,,,,Position,Month,Not Applicable,28800,,
-Open Role?,Boolean,CAL01 Position FTE.Planned FTE > CAL01 Position FTE.Filled FTE,Any,-,Month,Not Applicable,14400,01.80%,CAL04 Vacancies
-Vacant FTE,Number,IF Open Role? THEN CAL01 Position FTE.Planned FTE - CAL01 Position FTE.Filled FTE ELSE 0,Sum,-,Month,Not Applicable,14400,02.20%,CAL04 Vacancies
+Last Dashboard Cost,Number,'REP01 Workforce Dashboard'.Total People Cost,Sum,-,Month,All,360,00.30%,CAL03 Department Cost
+CAL11 Reporting Currency,,,,Department,Month,All,1800,,
+FX Rate,Number,INP07 Training and FX.FX to Reporting[LOOKUP: 'SYS04 Department Attributes'.Primary Location],None,-,Month,All,360,00.60%,CAL11 Reporting Currency
+Local People Cost,Number,CAL03 Department Cost.Blended Cost + CAL07 Recruitment Cost.Total Recruitment Cost + CAL08 Contractor Cost.Contractor Cost + CAL10 Training Cost.Training Cost,Sum,-,Month,All,360,01.40%,CAL11 Reporting Currency
+Total People Cost,Number,Local People Cost * FX Rate,Sum,-,Month,All,360,00.70%,CAL11 Reporting Currency
+Employee Cost,Number,CAL03 Department Cost.Blended Cost * FX Rate,Sum,-,Month,All,360,00.60%,CAL11 Reporting Currency
+Contractor Cost,Number,CAL08 Contractor Cost.Contractor Cost * FX Rate,Sum,-,Month,All,360,00.60%,CAL11 Reporting Currency
+CAL12 Headcount Bridge,,,,Department,Month,Not Applicable,1800,,
+Opening FTE,Number,PREVIOUS(Closing FTE),Sum,-,Month,Not Applicable,360,00.90%,CAL12 Headcount Bridge
+Hires,Number,CAL07 Recruitment Cost.Total Hires,Sum,-,Month,Not Applicable,360,00.40%,CAL12 Headcount Bridge
+Leavers,Number,CAL06 Leavers and Backfill.Leavers,Sum,-,Month,Not Applicable,360,00.40%,CAL12 Headcount Bridge
+Closing FTE,Number,Opening FTE + Hires - Leavers,Sum,-,Month,Not Applicable,360,00.60%,CAL12 Headcount Bridge
+Check vs Positions,Number,Closing FTE - CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,Not Applicable,360,02.80%,CAL12 Headcount Bridge
 --- REPORTING ---,,,,,,,,,
-REP01 Workforce Dashboard,,,,Department,Month,All,2160,,
-Net FTE,Number,CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,Not Applicable,360,02.90%,REP01 Workforce Dashboard
-Total Cost,Number,CAL03 Department Cost.Blended Cost,Sum,-,Month,All,360,00.50%,REP01 Workforce Dashboard
+REP01 Workforce Dashboard,,,,Department,Month,All,3240,,
+Net FTE,Number,CAL01 Position FTE.Net FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,360,02.90%,REP01 Workforce Dashboard
+Contractor FTE,Number,CAL08 Contractor Cost.Contractor FTE,Sum,-,Month,All,360,00.30%,REP01 Workforce Dashboard
+Total People Cost,Number,CAL11 Reporting Currency.Total People Cost,Sum,-,Month,All,360,00.50%,REP01 Workforce Dashboard
 Budget,Number,CAL03 Department Cost.Budget,Sum,-,Month,All,360,00.40%,REP01 Workforce Dashboard
 Variance,Number,CAL03 Department Cost.Variance,Sum,-,Month,All,360,00.40%,REP01 Workforce Dashboard
 Variance %,Number (%),CAL03 Department Cost.Variance %,Formula,-,Month,All,360,00.60%,REP01 Workforce Dashboard
-Open Roles FTE,Number,CAL04 Vacancies.Vacant FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,Not Applicable,360,02.30%,REP01 Workforce Dashboard
-REP02 Cost per Head,,,,Department,Month,All,720,,
-Cost per FTE,Number,IF 'REP01 Workforce Dashboard'.Net FTE = 0 THEN 0 ELSE 'REP01 Workforce Dashboard'.Total Cost / 'REP01 Workforce Dashboard'.Net FTE,Formula,-,Month,All,360,01.20%,REP02 Cost per Head
+Open Roles FTE,Number,CAL04 Vacancies.Vacant FTE[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,360,02.30%,REP01 Workforce Dashboard
+Hires,Number,CAL07 Recruitment Cost.Total Hires,Sum,-,Month,All,360,00.30%,REP01 Workforce Dashboard
+Leavers,Number,CAL06 Leavers and Backfill.Leavers,Sum,-,Month,All,360,00.30%,REP01 Workforce Dashboard
+REP02 Cost per Head,,,,Department,Month,All,1080,,
+Cost per FTE,Number,IF 'REP01 Workforce Dashboard'.Net FTE = 0 THEN 0 ELSE 'REP01 Workforce Dashboard'.Total People Cost / 'REP01 Workforce Dashboard'.Net FTE,Formula,-,Month,All,360,01.20%,REP02 Cost per Head
 Headcount Cost,Number,CAL02 Position Cost.Total Cost[SUM: 'SYS02 Position Attributes'.Department],Sum,-,Month,All,360,04.80%,REP02 Cost per Head
+Recruitment Cost per Hire,Number,IF CAL07 Recruitment Cost.Total Hires = 0 THEN 0 ELSE CAL07 Recruitment Cost.Total Recruitment Cost / CAL07 Recruitment Cost.Total Hires,Formula,-,Month,All,360,00.70%,REP02 Cost per Head
+REP03 Headcount Movement,,,,Department,Month,Not Applicable,1440,,
+Opening FTE,Number,CAL12 Headcount Bridge.Opening FTE,Sum,-,Month,Not Applicable,360,00.30%,REP03 Headcount Movement
+Hires,Number,CAL12 Headcount Bridge.Hires,Sum,-,Month,Not Applicable,360,00.30%,REP03 Headcount Movement
+Leavers,Number,CAL12 Headcount Bridge.Leavers,Sum,-,Month,Not Applicable,360,00.30%,REP03 Headcount Movement
+Closing FTE,Number,CAL12 Headcount Bridge.Closing FTE,Sum,-,Month,Not Applicable,360,00.30%,REP03 Headcount Movement
+REP04 Recruitment Tracker,,,,Position,Month,Not Applicable,43200,,
+Vacant FTE,Number,CAL04 Vacancies.Vacant FTE,Sum,-,Month,Not Applicable,14400,00.90%,REP04 Recruitment Tracker
+Expected Start,Date,CAL05 Hiring Timeline.Expected Start,None,-,Month,Not Applicable,14400,00.80%,REP04 Recruitment Tracker
+Months Open,Number,CAL05 Hiring Timeline.Months Open,Sum,-,Month,Not Applicable,14400,00.80%,REP04 Recruitment Tracker
+REP05 Executive Summary,,,,-,Month,All,144,,
+Total FTE,Number,'REP01 Workforce Dashboard'.Net FTE,Sum,-,Month,All,24,00.30%,REP05 Executive Summary
+Total People Cost,Number,'REP01 Workforce Dashboard'.Total People Cost,Sum,-,Month,All,24,00.30%,REP05 Executive Summary
+Budget,Number,'REP01 Workforce Dashboard'.Budget,Sum,-,Month,All,24,00.20%,REP05 Executive Summary
+Variance,Number,Total People Cost - Budget,Sum,-,Month,All,24,00.20%,REP05 Executive Summary
+Cost per FTE,Number,IF Total FTE = 0 THEN 0 ELSE Total People Cost / Total FTE,Formula,-,Month,All,24,00.20%,REP05 Executive Summary
+Contractor Share %,Number (%),IF Total People Cost = 0 THEN 0 ELSE CAL11 Reporting Currency.Contractor Cost / Total People Cost,Formula,-,Month,All,24,00.40%,REP05 Executive Summary

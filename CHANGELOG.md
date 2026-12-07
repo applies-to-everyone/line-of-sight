@@ -2,6 +2,14 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org/).
 
+## [2.3.0] - 2026-12-07
+
+### Changed
+
+- **Formula walkthrough opens in its own large window** so long formulas wrap in full. View it **By step** (parallel branches side by side) or as a **List**, read it forwards or backwards, and **Copy formulas** as text. Each step shows which steps it **uses** and **feeds**, flagging where branches join or split; click one to jump to it. Esc or Close returns to the trace.
+- **Snapshot image**: the trace drawn as one picture with numbered steps, and each step's formula underneath, ready to download as PNG. **Export image** on a trace now makes this snapshot. **Print / PDF** includes the picture and the walkthrough.
+- The sample workforce model is now 2 to 3 times bigger (32 modules, 117 line items) with longer chains: hiring timeline, allowances, leavers and backfill, recruitment, contractors, training, reporting currency and a headcount bridge.
+
 ## [2.2.1] - 2026-12-07
 
 ### Changed
