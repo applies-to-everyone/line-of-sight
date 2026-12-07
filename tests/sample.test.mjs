@@ -17,9 +17,9 @@ test('examples/sample-model.csv matches the in-app sample', () => {
 test('the sample model parses into the expected lineage', () => {
   const r = parse(file);
   assert.equal(r.source, 'formula');
-  assert.equal(r.items.length, 31);
-  assert.equal(r.modules.length, 14); // 10 modules and 4 section dividers
-  assert.equal(r.edges.length, 36);
-  assert.ok(edges(r).includes('CAL01 Salary Calc.Total Cost -> CAL02 Opex Forecast.Salary Cost'));
-  assert.ok(edges(r).includes('REP01 P&L Report.Opex -> CAL03 Variance.Prior Report Opex')); // the deliberate flow against DISCO
+  assert.equal(r.items.length, 50);
+  assert.equal(r.modules.length, 18); // 14 modules and 4 section dividers
+  assert.equal(r.edges.length, 65);
+  assert.ok(edges(r).includes('CAL02 Position Cost.Total Cost -> CAL03 Department Cost.Forecast Cost'));
+  assert.ok(edges(r).includes('REP01 Workforce Dashboard.Total Cost -> CAL03 Department Cost.Last Dashboard Cost')); // the deliberate flow against DISCO
 });

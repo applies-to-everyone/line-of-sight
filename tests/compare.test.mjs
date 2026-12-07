@@ -109,16 +109,19 @@ test('reports nothing when the exports are the same', () => {
 test('the two sample files differ in the ways the older one was built to show', () => {
   const read = (f) => { const r = parse(readFileSync(new URL(`../examples/${f}`, import.meta.url), 'utf8')); return { items: r.items, byName: r.mods, edges: r.edges }; };
   const r = core.compareModels(read('sample-model-older.csv'), read('sample-model.csv'));
-  assert.deepEqual(r.modules.removed.map((m) => m.name), ['INP02 Old Drivers']);
-  assert.deepEqual(r.items.added.map(name).sort(), ['CAL03 Variance.Old Budget Uplift', 'CAL03 Variance.Variance Comment', 'REP02 Headcount Dashboard.Salary Cost']);
-  assert.deepEqual(r.items.removed.map(name).sort(), ['INP02 Old Drivers.Inflation %', 'REP02 Headcount Dashboard.Headcount Cost']);
-  assert.deepEqual(r.items.changed.map((c) => `${name(c.after)}: ${c.diffs.map((d) => d.label)}`).sort(), ['CAL02 Opex Forecast.Forecast: Formula', 'CAL03 Variance.Variance %: Summary']);
-  assert.deepEqual(r.links.added.map(([s, t]) => `${name(s)} -> ${name(t)}`), ['INP01 Assumptions.Opex Growth % -> CAL02 Opex Forecast.Forecast']);
-  // Replacing the hard-coded 3% with the assumption also puts Opex Growth % to use.
-  assert.deepEqual(r.findings.resolved.map((f) => `${f.check}: ${name(f.it)}`).sort(), [
-    'Hard-coded numbers in formulas: CAL02 Opex Forecast.Forecast',
-    'Not referenced by anything: INP01 Assumptions.Opex Growth %',
+  assert.deepEqual(r.modules.removed.map((m) => m.name), ['INP04 Legacy Pay Bands']);
+  assert.deepEqual(r.items.added.map(name).sort(), ['CAL03 Department Cost.Contractor Buffer', 'CAL03 Department Cost.Status', 'REP02 Cost per Head.Position Cost']);
+  assert.deepEqual(r.items.removed.map(name).sort(), ['INP04 Legacy Pay Bands.Band Uplift %', 'REP02 Cost per Head.Headcount Cost']);
+  assert.deepEqual(r.items.changed.map((c) => `${name(c.after)}: ${c.diffs.map((d) => d.label)}`).sort(), ['CAL02 Position Cost.Merit Uplift: Formula', 'CAL03 Department Cost.Variance %: Summary']);
+  assert.deepEqual(r.links.added.map(([s, t]) => `${name(s)} -> ${name(t)}`), [
+    'INP01 Pay Assumptions.Merit Increase % -> CAL02 Position Cost.Merit Uplift',
+    'SYS02 Position Attributes.Location -> CAL02 Position Cost.Merit Uplift',
   ]);
-  assert.ok(r.findings.added.some((f) => f.check === 'Summary method "Formula"' && name(f.it) === 'CAL03 Variance.Variance %'));
-  assert.deepEqual(r.cells.modules.map((c) => [c.after.name, c.from, c.to]), [['CAL02 Opex Forecast', 192000, 384000]]);
+  // Replacing the hard-coded 3% merit with the assumption also puts Merit Increase % to use.
+  assert.deepEqual(r.findings.resolved.map((f) => `${f.check}: ${name(f.it)}`).sort(), [
+    'Hard-coded numbers in formulas: CAL02 Position Cost.Merit Uplift',
+    'Not referenced by anything: INP01 Pay Assumptions.Merit Increase %',
+  ]);
+  assert.ok(r.findings.added.some((f) => f.check === 'Summary method "Formula"' && name(f.it) === 'CAL03 Department Cost.Variance %'));
+  assert.deepEqual(r.cells.modules.map((c) => [c.after.name, c.from, c.to]), [['CAL02 Position Cost', 72000, 144000]]);
 });

@@ -2,6 +2,13 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org/).
 
+## [2.2.1] - 2026-12-07
+
+### Changed
+
+- New made-up sample model: workforce planning (positions, hiring plan, attrition, pay assumptions, position and department cost, workforce dashboard), with an older version to try **Compare**.
+- New screenshots and a rewritten README.
+
 ## [2.2.0] - 2026-12-07
 
 ### Changed
